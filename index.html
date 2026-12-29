@@ -34,14 +34,29 @@
     --radius: 12px;
   }
   * { box-sizing: border-box; }
+  html {
+    font-size: 19px;
+  }
+  @media (max-width: 680px) {
+    html { font-size: 17px; }
+  }
+  html[data-fs="md"] { font-size: 16px; }
+  html[data-fs="lg"] { font-size: 19px; }
+  html[data-fs="xl"] { font-size: 22px; }
+  @media (max-width: 680px) {
+    html[data-fs="md"] { font-size: 15px; }
+    html[data-fs="lg"] { font-size: 17px; }
+    html[data-fs="xl"] { font-size: 20px; }
+  }
   html, body {
     margin: 0; padding: 0;
     background: var(--bg);
     color: var(--text);
     font-family: "Microsoft JhengHei", "Noto Sans TC", "PingFang TC", system-ui, sans-serif;
-    line-height: 1.6;
+    line-height: 1.65;
     -webkit-font-smoothing: antialiased;
   }
+  body { font-size: 1rem; }
   a { color: var(--gold); text-decoration: none; }
   a:hover { text-decoration: underline; }
 
@@ -51,8 +66,8 @@
     border-bottom: 1px solid var(--border);
   }
   .context-inner {
-    max-width: 1120px; margin: 0 auto;
-    padding: 8px 14px;
+    max-width: 1280px; margin: 0 auto;
+    padding: 9px 16px;
   }
   .topbar {
     position: sticky; top: 0; z-index: 40;
@@ -61,64 +76,83 @@
     border-bottom: 1px solid var(--border);
   }
   .topbar-inner {
-    max-width: 1120px; margin: 0 auto;
-    padding: 8px 14px 7px;
+    max-width: 1280px; margin: 0 auto;
+    padding: 10px 16px 9px;
   }
 
   /* 3-Tier Context Bar: Game > Season > Build */
   .hierarchy-bar {
-    display: flex; align-items: center; gap: 6px;
+    display: flex; align-items: center; gap: 8px;
     flex-wrap: wrap;
   }
   .tier-box {
-    display: inline-flex; align-items: center; gap: 5px;
+    display: inline-flex; align-items: center; gap: 6px;
     background: var(--bg-elev);
     border: 1px solid var(--border);
     border-radius: 9px;
-    padding: 4px 8px;
+    padding: 5px 10px;
   }
   .tier-box.game { border-color: rgba(96, 165, 250, 0.45); }
   .tier-box.season { border-color: rgba(229, 189, 108, 0.5); }
   .tier-box.build { border-color: rgba(183, 148, 244, 0.5); }
   .tier-label {
-    font-size: 11px; font-weight: 800; color: var(--muted);
+    font-size: 0.78rem; font-weight: 800; color: var(--muted);
     letter-spacing: 0.4px; white-space: nowrap;
   }
   .tier-select {
     background: transparent; color: var(--text);
     border: none; outline: none;
-    font-size: 13px; font-weight: 800; font-family: inherit;
-    cursor: pointer; max-width: 210px;
+    font-size: 0.88rem; font-weight: 800; font-family: inherit;
+    cursor: pointer; max-width: 240px;
   }
   .tier-select option { background: #141925; color: var(--text); }
-  .tier-sep { color: #4b5568; font-weight: 800; font-size: 13px; }
+  .tier-sep { color: #4b5568; font-weight: 800; font-size: 0.9rem; }
+  .fs-group {
+    margin-left: auto;
+    display: inline-flex; align-items: center; gap: 4px;
+    background: var(--bg-elev); border: 1px solid var(--border);
+    border-radius: 9px; padding: 3px 6px;
+  }
+  .fs-label { font-size: 0.76rem; font-weight: 800; color: var(--muted); margin-right: 2px; white-space: nowrap; }
+  .fs-btn {
+    background: transparent; color: var(--muted);
+    border: 1px solid transparent; border-radius: 6px;
+    padding: 3px 8px; font-size: 0.78rem; font-weight: 800;
+    cursor: pointer; font-family: inherit;
+  }
+  .fs-btn:hover { color: var(--text); }
+  .fs-btn.active {
+    background: rgba(229, 189, 108, 0.2);
+    color: var(--gold); border-color: var(--gold-dim);
+  }
   .updated-tag {
-    margin-left: auto; font-size: 11.5px; color: var(--muted);
+    font-size: 0.78rem; color: var(--muted);
     white-space: nowrap;
   }
   @media (max-width: 680px) {
     .updated-tag { display: none; }
     .tier-sep { display: none; }
-    .hierarchy-bar { gap: 5px; }
-    .tier-box { flex: 1 1 auto; min-width: 0; padding: 4px 7px; }
-    .tier-select { width: 100%; max-width: none; font-size: 12.5px; }
+    .hierarchy-bar { gap: 6px; }
+    .tier-box { flex: 1 1 auto; min-width: 0; padding: 5px 8px; }
+    .tier-select { width: 100%; max-width: none; font-size: 0.86rem; }
+    .fs-group { margin-left: 0; }
   }
 
   /* Primary 3-Scope Tabs: 遊戲 | 賽季 | 流派 */
   .scope-tabs {
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
   }
   .scope-btn {
-    display: flex; align-items: center; justify-content: center; gap: 6px;
+    display: flex; align-items: center; justify-content: center; gap: 7px;
     background: var(--bg-elev); color: var(--muted);
     border: 1px solid var(--border); border-radius: 10px;
-    padding: 8px 10px; font-size: 14px; font-weight: 800;
+    padding: 9px 12px; font-size: 0.96rem; font-weight: 800;
     cursor: pointer; transition: all .15s ease; font-family: inherit;
   }
   .scope-btn:hover { background: var(--bg-hover); color: var(--text); }
-  .scope-btn .sub-hint { font-size: 11px; font-weight: 700; opacity: 0.8; }
+  .scope-btn .sub-hint { font-size: 0.78rem; font-weight: 700; opacity: 0.85; }
   @media (max-width: 520px) {
-    .scope-btn { padding: 7px 6px; font-size: 13.5px; }
+    .scope-btn { padding: 8px 6px; font-size: 0.92rem; }
     .scope-btn .sub-hint { display: none; }
   }
   .scope-btn[data-scope="game"].active {
@@ -133,7 +167,7 @@
 
   /* Secondary Sub-Tabs inside active scope */
   .subtabs-wrap {
-    display: flex; gap: 6px; margin-top: 8px;
+    display: flex; gap: 7px; margin-top: 9px;
     overflow-x: auto; scrollbar-width: none; padding-bottom: 2px;
   }
   .subtabs-wrap::-webkit-scrollbar { display: none; }
@@ -141,7 +175,7 @@
     flex: 0 0 auto;
     background: transparent; color: var(--muted);
     border: 1px solid var(--border); border-radius: 999px;
-    padding: 5px 12px; font-size: 12.5px; font-weight: 700;
+    padding: 6px 14px; font-size: 0.88rem; font-weight: 700;
     cursor: pointer; transition: all .15s; font-family: inherit;
     white-space: nowrap;
   }
@@ -152,8 +186,8 @@
 
   /* Main Container */
   .wrap {
-    max-width: 1120px; margin: 0 auto;
-    padding: 14px 14px 72px;
+    max-width: 1280px; margin: 0 auto;
+    padding: 16px 16px 76px;
   }
   .view { display: none; }
   .view.active { display: block; }
@@ -163,29 +197,29 @@
     background: var(--bg-card);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    padding: 15px;
-    margin-bottom: 13px;
+    padding: 18px;
+    margin-bottom: 15px;
   }
   .card.gold { border-color: var(--border-gold); background: linear-gradient(180deg, rgba(229,189,108,0.06), var(--bg-card) 55%); }
   .card.sky { border-color: rgba(96,165,250,0.4); background: linear-gradient(180deg, rgba(96,165,250,0.06), var(--bg-card) 55%); }
   .card.purple { border-color: rgba(183,148,244,0.45); background: linear-gradient(180deg, rgba(183,148,244,0.07), var(--bg-card) 55%); }
   .card.danger { border-color: rgba(248,113,113,0.4); background: linear-gradient(180deg, rgba(248,113,113,0.06), var(--bg-card) 55%); }
   .card h2 {
-    margin: 0 0 10px; font-size: 16px; color: var(--gold);
-    display: flex; align-items: center; gap: 7px; flex-wrap: wrap;
+    margin: 0 0 12px; font-size: 1.2rem; color: var(--gold);
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
   }
   .card.sky h2 { color: #93c5fd; }
   .card.purple h2 { color: #d8b4fe; }
   .card.danger h2 { color: #fca5a5; }
-  .card h3 { margin: 12px 0 6px; font-size: 14.5px; color: #f3f4f6; }
-  .muted { color: var(--muted); font-size: 13px; }
-  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
-  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+  .card h3 { margin: 14px 0 8px; font-size: 1.05rem; color: #f3f4f6; }
+  .muted { color: var(--muted); font-size: 0.9rem; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 14px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; }
 
-  .pill-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+  .pill-row { display: flex; flex-wrap: wrap; gap: 7px; margin: 9px 0; }
   .tag {
     display: inline-flex; align-items: center; gap: 5px;
-    font-size: 12px; font-weight: 700; padding: 3px 9px;
+    font-size: 0.82rem; font-weight: 700; padding: 4px 10px;
     border-radius: 999px; border: 1px solid var(--border); background: var(--bg-elev);
   }
   .tag.p1 { border-color: rgba(245,158,11,0.5); color: #fbbf24; background: rgba(245,158,11,0.12); }
@@ -198,10 +232,10 @@
   .prog-wrap {
     display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
     background: var(--bg-elev); border: 1px solid var(--border);
-    border-radius: 10px; padding: 10px 13px; margin-bottom: 12px;
+    border-radius: 10px; padding: 11px 14px; margin-bottom: 14px;
   }
   .prog-bar-bg {
-    flex: 1 1 160px; height: 10px; background: #0f131b;
+    flex: 1 1 160px; height: 11px; background: #0f131b;
     border-radius: 999px; overflow: hidden; border: 1px solid var(--border);
   }
   .prog-bar-fill {
@@ -212,7 +246,7 @@
   .btn-sm {
     background: var(--bg-card); color: var(--text);
     border: 1px solid var(--border); border-radius: 8px;
-    padding: 5px 10px; font-size: 12.5px; font-weight: 700;
+    padding: 6px 12px; font-size: 0.86rem; font-weight: 700;
     cursor: pointer; font-family: inherit;
   }
   .btn-sm:hover { border-color: var(--gold-dim); color: var(--gold); }
@@ -294,128 +328,128 @@
       padding: 4px 10px; font-size: 13px; font-weight: 800; cursor: pointer;
     }
   }
-  .detail-title { font-size: 17px; font-weight: 800; color: var(--gold); margin: 0 0 6px; }
+  .detail-title { font-size: 1.15rem; font-weight: 800; color: var(--gold); margin: 0 0 8px; }
   .detail-choice {
     background: rgba(16,185,129,0.12);
     border: 1px solid rgba(16,185,129,0.45);
-    color: #6ee7b7; border-radius: 8px; padding: 8px 10px;
-    font-size: 13px; font-weight: 700; margin: 8px 0;
+    color: #6ee7b7; border-radius: 8px; padding: 9px 12px;
+    font-size: 0.92rem; font-weight: 700; margin: 9px 0;
   }
   .detail-tip {
     background: rgba(229,189,108,0.1);
     border-left: 3px solid var(--gold);
-    padding: 8px 10px; border-radius: 4px;
-    font-size: 13px; margin: 8px 0;
+    padding: 9px 12px; border-radius: 4px;
+    font-size: 0.92rem; margin: 9px 0;
   }
-  .detail-list { margin: 6px 0 0; padding-left: 18px; font-size: 13px; color: #cbd5e1; }
-  .detail-list li { margin-bottom: 4px; }
+  .detail-list { margin: 7px 0 0; padding-left: 20px; font-size: 0.92rem; color: #cbd5e1; }
+  .detail-list li { margin-bottom: 5px; }
 
   /* Step Checklist */
-  .step-controls { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; align-items: center; }
+  .step-controls { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 12px; align-items: center; }
   .search-input {
-    flex: 1 1 180px; background: var(--bg-elev); color: var(--text);
+    flex: 1 1 200px; background: var(--bg-elev); color: var(--text);
     border: 1px solid var(--border); border-radius: 8px;
-    padding: 7px 11px; font-size: 14px; font-family: inherit;
+    padding: 8px 12px; font-size: 0.95rem; font-family: inherit;
   }
   .search-input:focus { outline: none; border-color: var(--gold); }
   .step-item {
-    display: flex; gap: 10px; align-items: flex-start;
-    padding: 10px 12px; border-radius: 10px;
+    display: flex; gap: 11px; align-items: flex-start;
+    padding: 12px 14px; border-radius: 10px;
     background: var(--bg-elev); border: 1px solid var(--border);
-    margin-bottom: 7px; cursor: pointer; transition: border-color .15s;
+    margin-bottom: 8px; cursor: pointer; transition: border-color .15s;
   }
   .step-item:hover { border-color: var(--gold-dim); }
   .step-item.done { opacity: 0.62; border-color: rgba(16,185,129,0.4); }
   .step-item.done .step-name { text-decoration: line-through; color: var(--emerald); }
-  .step-chk { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--emerald); flex: 0 0 auto; cursor: pointer; }
+  .step-chk { width: 22px; height: 22px; margin-top: 3px; accent-color: var(--emerald); flex: 0 0 auto; cursor: pointer; }
   .step-num {
-    min-width: 28px; height: 24px; border-radius: 6px;
+    min-width: 32px; height: 28px; border-radius: 6px;
     display: inline-flex; align-items: center; justify-content: center;
-    font-size: 12px; font-weight: 800; color: #0b0d12; flex: 0 0 auto;
+    font-size: 0.84rem; font-weight: 800; color: #0b0d12; flex: 0 0 auto;
   }
   .step-body { flex: 1; min-width: 0; }
-  .step-name { font-weight: 800; font-size: 14.5px; color: #f8fafc; }
-  .step-choice { color: #6ee7b7; font-size: 12.5px; font-weight: 700; margin-top: 2px; }
-  .step-tip { color: var(--muted); font-size: 12.5px; margin-top: 2px; }
+  .step-name { font-weight: 800; font-size: 1rem; color: #f8fafc; }
+  .step-choice { color: #6ee7b7; font-size: 0.88rem; font-weight: 700; margin-top: 3px; }
+  .step-tip { color: var(--muted); font-size: 0.88rem; margin-top: 3px; }
 
   /* Regex Copy Cards */
   .regex-card {
     background: var(--bg-elev); border: 1px solid var(--border);
-    border-radius: 10px; padding: 12px; margin-bottom: 10px;
+    border-radius: 10px; padding: 14px; margin-bottom: 12px;
   }
-  .regex-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
-  .regex-title { font-weight: 800; font-size: 14px; color: var(--gold); }
+  .regex-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+  .regex-title { font-weight: 800; font-size: 0.98rem; color: var(--gold); }
   .copy-btn {
     background: linear-gradient(135deg, #d4a853, #b48a3e);
     color: #0b0d12; border: none; border-radius: 7px;
-    padding: 6px 12px; font-size: 12.5px; font-weight: 800;
+    padding: 7px 14px; font-size: 0.86rem; font-weight: 800;
     cursor: pointer; font-family: inherit;
   }
   .copy-btn:hover { filter: brightness(1.1); }
   .regex-code {
     display: block; background: #0a0c10; color: #93c5fd;
     border: 1px solid #1f2738; border-radius: 7px;
-    padding: 8px 10px; font-family: Consolas, "Cascadia Mono", monospace;
-    font-size: 12.5px; word-break: break-all; user-select: all;
+    padding: 9px 12px; font-family: Consolas, "Cascadia Mono", monospace;
+    font-size: 0.88rem; word-break: break-all; user-select: all;
   }
 
   /* Tables & Lists */
-  table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 6px; }
-  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.94rem; margin-top: 8px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
   th { color: var(--gold); font-weight: 800; background: rgba(255,255,255,0.02); white-space: nowrap; }
-  ul.clean, ol.clean { margin: 6px 0; padding-left: 20px; }
-  ul.clean li, ol.clean li { margin-bottom: 6px; }
+  ul.clean, ol.clean { margin: 8px 0; padding-left: 22px; font-size: 0.96rem; }
+  ul.clean li, ol.clean li { margin-bottom: 7px; }
   .kbd {
-    display: inline-block; padding: 1px 6px; font-size: 12px; font-weight: 700;
+    display: inline-block; padding: 2px 7px; font-size: 0.84rem; font-weight: 700;
     border-radius: 5px; background: #0f131b; border: 1px solid #384359;
     color: var(--gold); font-family: Consolas, monospace;
   }
   .price { color: #fbbf24; font-weight: 800; }
   .stat-bar {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px;
-    margin: 8px 0 12px;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 9px;
+    margin: 9px 0 13px;
   }
   .stat-cell {
     background: var(--bg-elev); border: 1px solid var(--border);
-    border-radius: 9px; padding: 8px 10px;
+    border-radius: 9px; padding: 10px 12px;
   }
-  .stat-k { font-size: 11px; color: var(--muted); }
-  .stat-v { font-size: 15px; font-weight: 800; color: #f8fafc; }
+  .stat-k { font-size: 0.8rem; color: var(--muted); }
+  .stat-v { font-size: 1.05rem; font-weight: 800; color: #f8fafc; }
   /* Trade2 Gear Recommendation Cards */
-  .gear-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 12px; }
+  .gear-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 14px; }
   .gear-card {
     background: var(--bg-elev);
     border: 1px solid var(--border);
     border-radius: 11px;
-    padding: 13px 14px;
-    display: flex; flex-direction: column; gap: 8px;
+    padding: 15px 16px;
+    display: flex; flex-direction: column; gap: 9px;
     transition: border-color .15s ease;
   }
   .gear-card:hover { border-color: var(--border-gold); }
   .gear-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; flex-wrap: wrap; }
-  .gear-name { font-size: 15px; font-weight: 800; color: #f8fafc; }
-  .gear-slot { font-size: 12px; color: var(--muted); }
-  .gear-filters { display: flex; flex-wrap: wrap; gap: 5px; }
+  .gear-name { font-size: 1.04rem; font-weight: 800; color: #f8fafc; }
+  .gear-slot { font-size: 0.86rem; color: var(--muted); }
+  .gear-filters { display: flex; flex-wrap: wrap; gap: 6px; }
   .gear-chip {
-    font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 6px;
+    font-size: 0.82rem; font-weight: 700; padding: 3px 9px; border-radius: 6px;
     background: rgba(96, 165, 250, 0.12); border: 1px solid rgba(96, 165, 250, 0.35);
     color: #93c5fd;
   }
   .gear-higher {
     background: rgba(16, 185, 129, 0.11);
     border: 1px solid rgba(16, 185, 129, 0.4);
-    border-radius: 8px; padding: 8px 10px;
-    font-size: 12.8px; color: #a7f3d0; line-height: 1.55;
+    border-radius: 8px; padding: 9px 11px;
+    font-size: 0.9rem; color: #a7f3d0; line-height: 1.6;
   }
   .gear-higher strong { color: #34d399; }
-  .gear-note { font-size: 12.5px; color: var(--muted); }
+  .gear-note { font-size: 0.88rem; color: var(--muted); }
   .trade-btn {
     margin-top: auto;
     display: flex; align-items: center; justify-content: center; gap: 6px;
     background: linear-gradient(135deg, #e5bd6c, #b48a3e);
     color: #0b0d12 !important; text-decoration: none !important;
-    font-weight: 800; font-size: 13.5px;
-    padding: 9px 12px; border-radius: 8px;
+    font-weight: 800; font-size: 0.94rem;
+    padding: 10px 14px; border-radius: 8px;
     transition: filter .15s ease;
   }
   .trade-btn:hover { filter: brightness(1.08); }
@@ -423,39 +457,39 @@
     background: linear-gradient(135deg, rgba(16, 185, 129, 0.08), rgba(183, 148, 244, 0.08));
     border: 1px solid rgba(52, 211, 153, 0.45);
     border-radius: var(--radius);
-    padding: 15px;
-    margin-bottom: 13px;
+    padding: 18px;
+    margin-bottom: 15px;
   }
-  .daily-card h2 { margin: 0 0 8px; font-size: 16px; color: #6ee7b7; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-  .daily-sec { margin-top: 10px; }
-  .daily-sec-title { font-size: 13.5px; font-weight: 800; color: var(--gold); margin-bottom: 4px; }
+  .daily-card h2 { margin: 0 0 10px; font-size: 1.2rem; color: #6ee7b7; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .daily-sec { margin-top: 12px; }
+  .daily-sec-title { font-size: 0.98rem; font-weight: 800; color: var(--gold); margin-bottom: 5px; }
   .reminder-box {
     background: rgba(229, 189, 108, 0.08);
     border: 1px solid var(--border-gold);
-    border-radius: 9px; padding: 10px 12px;
-    font-size: 13px; color: #f1e5c8;
+    border-radius: 9px; padding: 11px 14px;
+    font-size: 0.92rem; color: #f1e5c8;
   }
   .guide-steps {
-    margin: 0; padding-left: 20px;
-    font-size: 14px; color: #d8dee9; line-height: 1.75;
+    margin: 0; padding-left: 22px;
+    font-size: 0.96rem; color: #d8dee9; line-height: 1.75;
   }
-  .guide-steps li { margin-bottom: 5px; }
+  .guide-steps li { margin-bottom: 6px; }
   .guide-steps strong { color: #f8fafc; }
   .guide-note {
-    margin-top: 8px; padding-top: 8px;
+    margin-top: 10px; padding-top: 10px;
     border-top: 1px solid #232a3a;
-    font-size: 13px; color: var(--muted);
+    font-size: 0.9rem; color: var(--muted);
   }
 
   /* Official PoE2 Icon Components (Clean Dark Minimal) */
   .poe-ic {
-    width: 20px; height: 20px;
-    object-fit: contain; vertical-align: -4px;
-    margin-right: 4px; flex: 0 0 auto;
+    width: 24px; height: 24px;
+    object-fit: contain; vertical-align: -5px;
+    margin-right: 5px; flex: 0 0 auto;
   }
-  .poe-ic.md { width: 28px; height: 28px; vertical-align: -7px; }
+  .poe-ic.md { width: 32px; height: 32px; vertical-align: -8px; }
   .poe-slot {
-    width: 46px; height: 46px; flex: 0 0 46px;
+    width: 52px; height: 52px; flex: 0 0 52px;
     border-radius: 9px;
     background: #0d1018;
     border: 1px solid #2c3549;
@@ -463,50 +497,50 @@
     padding: 4px; overflow: hidden;
   }
   .poe-slot img { width: 100%; height: 100%; object-fit: contain; display: block; }
-  .poe-slot.sm { width: 34px; height: 34px; flex: 0 0 34px; border-radius: 7px; padding: 3px; }
+  .poe-slot.sm { width: 38px; height: 38px; flex: 0 0 38px; border-radius: 7px; padding: 3px; }
   .poe-slot.hl { border-color: var(--gold-dim); background: #1a1610; }
   .poe-slot.warn { border-color: rgba(248,113,113,0.55); background: #1b1214; }
   .icon-grid {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
-    gap: 8px; margin: 10px 0 12px;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 10px; margin: 11px 0 13px;
   }
   .icon-item {
-    display: flex; align-items: center; gap: 10px;
+    display: flex; align-items: center; gap: 11px;
     background: #0f131c; border: 1px solid #232b3c;
-    border-radius: 10px; padding: 9px 11px;
+    border-radius: 10px; padding: 11px 13px;
   }
   .icon-item.hl { border-color: var(--border-gold); background: #16140f; }
   .icon-item.warn { border-color: rgba(248,113,113,0.4); }
   .icon-meta { min-width: 0; flex: 1; }
-  .icon-title { font-size: 14px; font-weight: 800; color: #f8fafc; line-height: 1.3; }
+  .icon-title { font-size: 0.96rem; font-weight: 800; color: #f8fafc; line-height: 1.35; }
   .icon-item.hl .icon-title { color: var(--gold); }
-  .icon-desc { font-size: 12.5px; color: var(--muted); line-height: 1.45; margin-top: 2px; }
+  .icon-desc { font-size: 0.88rem; color: var(--muted); line-height: 1.5; margin-top: 3px; }
   .biome-strip {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-    gap: 8px; margin: 10px 0 12px;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 9px; margin: 11px 0 13px;
   }
   .biome-chip {
-    display: flex; align-items: center; gap: 8px;
+    display: flex; align-items: center; gap: 9px;
     background: #0f131c; border: 1px solid #232b3c;
-    border-radius: 9px; padding: 7px 9px;
+    border-radius: 9px; padding: 9px 10px;
   }
   .biome-chip.hl { border-color: var(--gold); background: #19150d; }
   .recipe-strip {
-    display: flex; align-items: center; flex-wrap: wrap; gap: 8px;
+    display: flex; align-items: center; flex-wrap: wrap; gap: 9px;
     background: #0e1118; border: 1px solid #242b3b;
-    border-radius: 10px; padding: 10px 12px; margin: 8px 0 12px;
+    border-radius: 10px; padding: 11px 13px; margin: 9px 0 13px;
   }
   .recipe-unit {
-    display: inline-flex; align-items: center; gap: 6px;
+    display: inline-flex; align-items: center; gap: 7px;
     background: #151a26; border: 1px solid #2a3347;
-    border-radius: 8px; padding: 5px 9px; font-size: 13px; font-weight: 700; color: #f1f5f9;
+    border-radius: 8px; padding: 6px 11px; font-size: 0.9rem; font-weight: 700; color: #f1f5f9;
   }
   .recipe-unit.hl { border-color: var(--gold-dim); color: #fde68a; background: #1c170f; }
-  .recipe-unit img { width: 26px; height: 26px; object-fit: contain; }
-  .recipe-op { font-weight: 900; color: var(--gold); font-size: 15px; }
-  .gear-head-row { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; }
+  .recipe-unit img { width: 28px; height: 28px; object-fit: contain; }
+  .recipe-op { font-weight: 900; color: var(--gold); font-size: 1.05rem; }
+  .gear-head-row { display: flex; align-items: center; gap: 11px; flex: 1; min-width: 0; }
   .atlas-ic-round {
-    width: 34px; height: 34px; flex: 0 0 34px;
+    width: 38px; height: 38px; flex: 0 0 38px;
     border-radius: 50%; background: #0c0f16; border: 1.5px solid #334155;
     padding: 3px; object-fit: contain;
   }
@@ -514,8 +548,8 @@
   /* Toast */
   #toast {
     position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(20px);
-    background: #10b981; color: #042f2e; font-weight: 800; font-size: 13.5px;
-    padding: 9px 18px; border-radius: 999px; opacity: 0; pointer-events: none;
+    background: #10b981; color: #042f2e; font-weight: 800; font-size: 0.92rem;
+    padding: 10px 20px; border-radius: 999px; opacity: 0; pointer-events: none;
     transition: all .2s ease; z-index: 99; box-shadow: 0 8px 24px rgba(0,0,0,0.45);
   }
   #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
@@ -541,7 +575,13 @@
         <span class="tier-label">⚔️ 流派</span>
         <select id="selBuild" class="tier-select" aria-label="選擇流派"></select>
       </div>
-      <span class="updated-tag" id="updatedTag">更新：2026-12-28</span>
+      <div class="fs-group" role="group" aria-label="字體大小">
+        <span class="fs-label">字體</span>
+        <button class="fs-btn" data-fs="md" onclick="setFontScale('md')">中</button>
+        <button class="fs-btn active" data-fs="lg" onclick="setFontScale('lg')">大</button>
+        <button class="fs-btn" data-fs="xl" onclick="setFontScale('xl')">特大</button>
+      </div>
+      <span class="updated-tag" id="updatedTag">更新：2026-12-29</span>
     </div>
   </div>
 </div>
@@ -1029,7 +1069,7 @@
 
 <script>
 const CATALOG = {"games": [{"id": "poe2", "name": "流亡黯道 2 (PoE2)", "short": "PoE2", "badge": "國際服", "seasons": [{"id": "1.0-conquerors", "name": "1.0 瓦爾克拉斯征服者", "short": "1.0.1 征服者", "patch": "v1.0.1", "updated": "2026-12-29", "builds": [{"id": "squire-shattering-palm", "name": "斷罪驍騎｜15倍粉碎掌・囚神杵侍從", "short": "15倍粉碎掌侍從", "char": "曹猛德唷（Lv 74）", "author": "惡魔貓 DevilCat 流派"}]}]}]};
-const ATLAS = {"nodes": [{"id": "10745", "name": "戒律的餘波", "short": "精髓+300%", "icon": "./icons/atlas/EssenceNode1.webp", "x": 170.8, "y": -930.6, "isStart": false, "isMulti": false, "isSmall": false, "stats": ["增加300%精髓機率", "精髓怪物有15%機率擁有一個額外精髓"], "variants": [], "step": 69, "phase": 4, "choice": null, "tip": "精髓價格 1.0 較低，放最後再點滿即可。"}, {"id": "1242", "name": "裝備精良的對手", "short": "★流亡者力/敏", "icon": "./icons/atlas/AnarchyNotable3.webp", "x": 988.0, "y": -894.0, "isStart": false, "isMulti": true, "isSmall": false, "stats": ["增加100%盜賊流亡者使用需求特定能力值物品的機率", "增加20%由所選能力值盜賊流亡者掉落的物品稀有度"], "variants": ["力量", "敏捷", "智慧"], "step": 64, "phase": 4, "choice": "選「敏捷」或「力量」", "tip": "看當季熱門基底調整。"}, {"id": "13897", "name": "浩劫覺醒", "short": "腐化稀有+詞綴", "icon": "./icons/atlas/Blood2.webp", "x": 659.1, "y": -3862.8, "isStart": false, "isMulti": false, "isSmall": false, "stats": ["具有地圖頭目的地區在進入時有20%機率含有腐化", "增加35%腐化聖域中的稀有怪物詞綴機率", "增加65%已汙染區域中稀有怪物的怪物詞綴機率"], "variants": [], "step": 20, "phase": 2, "choice": null, "tip": "從卓越之境往右接通「浩劫覺醒」，強化腐化圖稀有怪詞綴。"}, {"id": "14472", "name": "傳說對決", "short": "★見王重施神殿", "icon": "./icons/atlas/ShrinesNode.webp", "x": -442.7, "y": -2976.3, "isStart": false, "isMulti": true, "isSmall": false, "stats": ["為地圖頭目增加一個神殿加成"], "variants": ["神殿有25%機率在進入頭目競技場時重新施加其增益", "神殿在啟動時有25%機率會改為施加在頭目身上，賦予其額外一層獎勵"], "step": 12, "phase": 2, "choice": "必選「神殿 25% 機率進頭目戰重施增益」", "tip": "⚠️ 切勿選施加在頭目身上，遇到回復神殿會害王打不死！"}, {"id": "14747", "name": "森林嫻熟", "short": "森林10%獵場", "icon": "./icons/atlas/ForestBiome.webp", "x": 825.2, "y": -1952.7, "isStart": false, "isMulti": false, "isSmall": false, "stats": ["增加100%森林區域的盜賊流亡者機率", "森林區域有10%機率成為盜賊流亡者獵場", "森林區域中被附身的Beasts每一賦能，即擁有0.1%機率於死亡時釋放魂靈", "增加30%森林區域中的稀有怪物"], "variants": [], "step": 65, "phase": 4, "choice": null, "tip": "森林流亡者 +100%、10% 變盜賊獵場（1.0.1 新增蝙蝠魔偶產地！）。"}, {"id": "1621", "name": "億萬年的宰制", "short": "總督碑+換界石", "icon": "./icons/atlas/BossMapDrops.webp", "x": 664.1, "y": -1564.6, "isStart": false, "isMulti": false, "isSmall": false, "stats": ["增加20%你地圖內地圖頭目掉落物品的稀有度", "強大地圖頭目可以掉落總督先行者碑牌", "增加10%地圖頭目掉落的換界石數量", "增加15%傳奇怪物掉落物品的稀有度"], "variants": [], "step": 46, "phase": 4, "choice": null, "tip": "⭐ 億萬年的宰制：解鎖掉落「總督先行者碑牌」＋頭目換界石再 +10%！"}, {"id": "16378", "name": "當地名人", "short": "城流亡+卓越裝", "icon": "./icons/atlas/AnarchyNotable3.webp", "x": 994.1, "y": -5008.8, "isStart": false, "isMulti": false, "isSmall": false, "stats": ["增加100%城市區域的盜賊流亡者機率", "城市區域中的盜賊流亡者有15%機率成對出現", "地圖每有一條固定詞綴，即增加6%盜賊流亡者掉落的物品稀有度", "增加100%盜賊流亡者掉落卓越物品的機率"], "variants": [], "step": 68, "phase": 4, "choice": null, "tip": "城市流亡者 +100%、卓越物品 +100%。"}, {"id": "16758", "name": "前途旅程", "short": "★選:全怪+25%效", "icon": "./icons/atlas/RareMonstersnode.webp", "x": 664.1, "y": -2716.8, "isStart": false, "isMulti": true, "isSmall": false, "stats": ["選擇怪物群大小、效用、或稀有度"], "variants": ["增加10%怪物群大小", "你地圖內的怪物增加25%效用", "map item drop rarity +% 15"], "step": 10, "phase": 1, "choice": "選「怪物 +25% 效用」（初期怕死可先切「+15% 物品稀有度」）", "tip": "全圖怪物效用大增，跟死敵崛起疊起來開始有感噴通貨。"}, {"id": "16895", "name": "水域嫻熟", "short": "水域神殿+魔詞", "icon": "./icons/atlas/WaterBiome.webp", "x": -485.9, "y": -1952.7, "isStart": false, "isMulti": false, "isSmall": false, "stats": ["增加100%水域區域中的神殿機率", "水域區域中的魔法怪物群有25%機率擁有一條額外詞綴", "增加20%水域區域中的魔法怪物", "水域區域中的神殿會受到額外1群怪物膜拜"], "variants": [], "step": 49, "phase": 4, "choice": null, "tip": "水域嫻熟：水域魔法怪群 25% 多 1 條詞綴＋神殿 +100%。"}, {"id": "17073", "name": "激化能量", "short": "瓦爾城+1精髓", "icon": "./icons/atlas/EssenceNode1.webp", "x": 324.1, "y": -5008.8, "isStart": false, "isMulti": false, "isSmall": false, "stats": ["瓦爾城市含有額外1個精髓", "腐化精髓時有37%機率使其額外汙染一次", "地圖每有一個固定詞綴，精髓怪物即有10%滿溢機率 掉落擁有一個額外精髓", "被附身的精髓怪物有0.5%機率會於死亡時釋放魂靈"], "variants": [], "step": 74, "phase": 4, "choice": null, "tip": "瓦爾城市多 1 精髓。"}, {"id": "17096", "name": "山地嫻熟", "short": "山地+20%掉量", "icon": "./icons/atlas/MountainBiome.webp", "x": -820.9, "y": -1952.7, "isStart": false, "isMulti": false, "isSmall": false, "stats": ["增加100%山地區域的保險箱機率", "增加20%山地區域中找到的物品數量", "增加60%山地區域的神殿賦予的增益效果", "山地區域中的保險箱會賦予一個隨機神殿增益"], "variants": [], "step": 5, "phase": 1, "choice": null, "tip": "往左走「山地嫻熟」：山地區域物品數量 +20%、神殿效果 +60%、開箱送神殿 Buff。"}, {"id": "1948", "name": "進階獎勵", "short": "進階獎勵", "icon": "./icons/atlas/LightningDamagenode.webp", "x": 414.1, "y": -2716.8, "isStart": false, "isMulti": false, "isSmall": true, "stats": ["增加35%禪意時刻中無名先知提供的傳奇物品選項"], "variants": [], "step": 0, "phase": 0, "choice": null, "tip": "專屬傳奇地圖小點（4 顆可選，最後有餘點再點）。"}, {"id": "1963", "name": "同道流亡者", "short": "流亡者+300%", "icon": "./icons/atlas/AnarchyNotable3.webp", "x": 819.3, "y": -686.3, "isStart": false, "isMulti": false, "isSmall": false, "stats": ["增加300%盜賊流亡者機率", "盜賊流亡者有10%機率額外掉落一個換界石"], "variants": [], "step": 62, "phase": 4, "choice": null, "tip": "盜賊流亡者機率 +300%，10% 額外掉換界石。"}, {"id": "20023", "name": "聚集群眾", "short": "神殿必配稀有怪", "icon": "./icons/atlas/ShrinesNode.webp", "x": -657.4, "y": -5008.8, "isStart": false, "isMulti": false, "isSmall": false, "stats": ["法里登城市含有額外1個神殿", "神殿有10%機率被一名盜賊流亡者膜拜", "神殿會受到至少一個稀有怪物群膜拜"], "variants": [], "step": 33, "phase": 3, "choice": null, "tip": "補神殿強化：法里登城市多 1 座神殿，且神殿必被稀有怪群膜拜。"}, {"id": "20254", "name": "符文之主", "short": "城法陣5%城塞王", "icon": "./icons/atlas/StoneCircles.webp", "x": 659.1, "y": -5008.8, "isStart": false, "isMulti": false, "isSmall": false, "stats": ["艾茲麥城市含有一個召喚法陣 艾茲麥城市含有個重啟符文", "增加100%城市區域中含有召喚法陣的機率", "城市區域中的召喚法陣有5%機率會改為召喚一名隨機城塞頭目"], "variants": [], "step": 29, "phase": 3, "choice": null, "tip": "⭐ 城市區域召喚法陣 5% 直接召出「城塞頭目」噴 2–3D 危機碎片！"}, {"id": "21512", "name": "突變怪物", "short": "稀有+1詞+10%碑", "icon": "./icons/atlas/RareMonstersnotable.webp", "x": 495.1, "y": -2328.6, "isStart": false, "isMulti": false, "isSmall": false, "stats": ["增加10%地圖頭目掉落的換界石數量", "+1稀有怪物的最大怪物詞綴 每一怪物詞綴會賦予增加至少100%掉落物品的稀有度", "增加65%稀有怪物的怪物詞綴機率", "增加10%找到的碑牌數量"], "variants": [], "step": 9, "phase": 1, "choice": null, "tip": "⭐ 換界石再 +10%、碑牌數量再 +10%、稀有怪最大詞綴再 +1！"}, {"id": "22380", "name": "蒼翠生長", "short": "蒼翠生長", "icon": "./icons/atlas/LightningDamagenode.webp", "x": -899.9, "y": -2716.8, "isStart": false, "isMulti": false, "isSmall": true, "stats": ["增加15%純淨樂園中的怪物群數量"], "variants": [], "step": 0, "phase": 0, "choice": null, "tip": "專屬傳奇地圖小點（4 顆可選，最後有餘點再點）。"}, {"id": "23554", "name": "神性之力", "short": "★碑+1詞/8%免耗", "icon": "./icons/atlas/ItemQuantityandRarity.webp", "x": 2.1, "y": -5520.3, "isStart": false, "isMulti": false, "isSmall": false, "stats": ["你的碑牌可以被升級成稀有等級並+1最大詞綴數量", "8%於開啟地圖時不消耗使用的碑牌", "異常地圖頭目有15%機率會額外掉落一個在不同異常地圖中找到的族裔輔助"], "variants": [], "step": 31, "phase": 3, "choice": null, "tip": "⭐⭐ 頂部最終神點：碑牌再 +1 最大詞綴，8% 開圖不消耗碑牌，異常圖頭目機率噴族裔輔助！"}, {"id": "23851", "name": "億萬年的汙染", "short": "輻照碑+換界石", "icon": "./icons/atlas/ItemQuantityandRarity.webp", "x": -659.9, "y": -1564.6, "isStart": false, "isMulti": false, "isSmall": false, "stats": ["現在可以找到輻照先行者碑牌", "魔法怪物每擁有一條怪物詞綴，即增加5%掉落的物品稀有度", "增加10%地圖頭目掉落的換界石數量", "增加110%魔法怪物"], "variants": [], "step": 4, "phase": 1, "choice": null, "tip": "⭐ 核心必搶！解鎖掉落「輻照先行者碑牌」＋頭目換界石 +10%＋魔法怪 +110%。"}, {"id": "2427", "name": "水域精通", "short": "★水域+20%通貨", "icon": "./icons/atlas/WaterBiome.webp", "x": -654.9, "y": -4244.8, "isStart": false, "isMulti": true, "isSmall": false, "stats": ["選擇一個水域區域中的加成"], "variants": ["增加20%寶箱含有的通貨", "增加20%寶箱含有的飾品", "增加60%找到的金幣"], "step": 18, "phase": 2, "choice": "選「增加 20% 寶箱含有的通貨」（缺金幣可隨時切「+60% 金幣」）", "tip": "走水域地圖時開箱多噴通貨。"}, {"id": "25703", "name": "輿圖起點", "short": "起點", "icon": "./icons/atlas/MasteryBlank.webp", "x": 2.1, "y": -467.3, "isStart": true, "isMulti": false, "isSmall": false, "stats": [], "variants": [], "step": 0, "phase": 0, "choice": null, "tip": "專屬傳奇地圖小點（4 顆可選，最後有餘點再點）。"}, {"id": "25768", "name": "非凡聯盟", "short": "流亡者5%掉碑", "icon": "./icons/atlas/AnarchyNotable3.webp", "x": 994.1, "y": -3098.8, "isStart": false, "isMulti": false, "isSmall": false, "stats": ["盜賊流亡者有5%機率掉落一個額外碑牌", "盜賊流亡者有5%機率逃亡至鄰近地圖並升級其裝備", "盜賊流亡者有10%機率成對出現"], "variants": [], "step": 66, "phase": 4, "choice": null, "tip": "流亡者 5% 多掉碑牌、10% 成對出現。"}, {"id": "26077", "name": "瑟雷的遺產", "short": "召喚法陣+300%", "icon": "./icons/atlas/StoneCircles.webp", "x": 575.5, "y": -798.3, "isStart": false, "isMulti": false, "isSmall": false, "stats": ["增加300%召喚法陣機率", "完成召喚法陣時有10%機率將相鄰地圖的頭目升級成強化地圖頭目"], "variants": [], "step": 43, "phase": 4, "choice": null, "tip": "下路右二「瑟雷的遺產」：召喚法陣機率 +300%，10% 幫鄰圖升級強化頭目。"}, {"id": "26531", "name": "聖潔樹液", "short": "★聖潔魂靈+25%", "icon": "./icons/atlas/AzmeriSpiritsNode.webp", "x": -152.9, "y": -5179.2, "isStart": false, "isMulti": true, "isSmall": false, "stats": ["選擇一個聖潔或強化阿茲莫里魂靈加成"], "variants": ["增加25%你地圖內的阿茲莫里魂靈為聖潔魂靈的機率", "減少20%被聖潔魂靈附身的怪物死亡時釋放魂靈的機率 / 當一名怪物被聖潔魂靈附身時，其同時會被一個隨機魂靈附身", "增加50%擊敗魂靈掌控怪物時阿茲莫里魂靈的強化量"], "step": 60, "phase": 4, "choice": "選「+25% 聖潔魂靈機率」或「+50% 強化量」", "tip": "收尾補魂靈品質。"}, {"id": "26988", "name": "晶化模塊", "short": "★選:迅捷/命令", "icon": "./icons/atlas/EssenceNode1.webp", "x": 169.1, "y": -3343.8, "isStart": false, "isMulti": true, "isSmall": false, "stats": ["增加150%找到特定精髓類型的機率"], "variants": ["高階戰鬥精髓和完美戰鬥精髓", "高階巫術精髓和完美巫術精髓", "高階/完美迅捷精髓和高階/完美輕快精髓", "高階無限精髓和完美無限精髓", "高階探尋精髓和完美探尋精髓", "高階豐裕精髓和完美豐裕精髓", "高階命令精髓和完美命令精髓"], "step": 73, "phase": 4, "choice": "選「迅捷／輕快」或「命令（盟友）」", "tip": "隨時可切。"}, {"id": "28472", "name": "民生安樂", "short": "城市入侵出王", "icon": "./icons/atlas/CityBiome.webp", "x": 659.1, "y": -4626.8, "isStart": false, "isMulti": false, "isSmall": false, "stats": ["城市區域有20%機率被另外一個勢力入侵", "被入侵的城市有20%機率含有一名與地圖頭目戰鬥的入侵城塞頭目", "增加30%城市區域中人形怪物掉落卓越物品的機率", "增加20%城市區域中的稀有怪物擁有怪物詞綴的機率"], "variants": [], "step": 24, "phase": 3, "choice": null, "tip": "城市區 20% 被入侵，有機會出城塞頭目＋30% 卓越物品。"}, {"id": "29194", "name": "聖祖之力", "short": "碑牌強化換界石", "icon": "./icons/atlas/BossMapDrops.webp", "x": 659.1, "y": -5390.8, "isStart": false, "isMulti": false, "isSmall": false, "stats": ["每有一個影響地圖區域的碑牌，即增加3%你換界石的固定詞綴效果", "地圖每有一條固定詞綴，即增加2%怪物掉落的物品稀有度", "增加18%傳奇怪物掉落物品的稀有度", "增加20%你地圖內的傳奇怪物掉落卓越物品的機率"], "variants": [], "step": 30, "phase": 3, "choice": null, "tip": "⭐⭐ 頂部三大神點之一：每個碑牌 +3% 換界石詞綴效果，全面放大地圖收益。"}, {"id": "30270", "name": "法里登的歷史", "short": "★選:沙漠/山地", "icon": "./icons/atlas/CityBiome.webp", "x": 5.8, "y": -4367.8, "isStart": false, "isMulti": true, "isSmall": false, "stats": ["法里登城市同時被視為另一個生物群系"], "variants": ["沙漠", "山地"], "step": 26, "phase": 3, "choice": "選「沙漠」（加效用）或農碑牌期間選「山地」（+60% 碑牌）", "tip": "讓法里登城市同時吃到沙漠／山地精通的雙重加成。"}, {"id": "32649", "name": "領主界域", "short": "★王圖+召喚法陣", "icon": "./icons/atlas/BossNotableGrantMoreExperience.webp", "x": 659.1, "y": -3480.8, "isStart": false, "isMulti": true, "isSmall": false, "stats": ["為擁有強化地圖頭目的區域增加額外內容"], "variants": ["1個額外精髓", "一個召喚法陣 / 個重啟符文", "1名額外盜賊流亡者"], "step": 38, "phase": 3, "choice": "選「召喚法陣」", "tip": "強化頭目地圖多送召喚法陣，連動破裂石與城塞王。"}, {"id": "33009", "name": "先行者勢力", "short": "遠古詞50%擴散", "icon": "./icons/atlas/CityBiome.webp", "x": 993.1, "y": -4626.8, "isStart": false, "isMulti": false, "isSmall": false, "stats": ["在完成遠古詞綴地圖時，有50%機率為相鄰的一張地圖添加一條遠古詞綴"], "variants": [], "step": 36, "phase": 3, "choice": null, "tip": "打完遠古詞綴圖 50% 機率再往鄰圖擴散 1 條。"}, {"id": "33910", "name": "先行者尖塔", "short": "高塔+3遠古詞", "icon": "./icons/atlas/KiracNotable4.webp", "x": -988.9, "y": -4626.8, "isStart": false, "isMulti": false, "isSmall": false, "stats": ["增加33%先行者高塔的揭露範圍", "完成先行者烽塔時會為周遭3張不同的地圖添加3條遠古詞綴"], "variants": [], "step": 35, "phase": 3, "choice": null, "tip": "先行者高塔揭露範圍 +33%，打完送周遭 3 圖遠古詞綴。"}, {"id": "35272", "name": "淨化的恩賜", "short": "★法陣5%破裂石", "icon": "./icons/atlas/ModifierTier.webp", "x": -989.0, "y": -3862.8, "isStart": false, "isMulti": true, "isSmall": false, "stats": ["在已淨化區域中為特定內容類型選擇一項加成"], "variants": ["增加100%神殿機率 / 增加50%神殿所賦予的增益效果 / 神殿有25%機率擁有一個額外效果", "增加100%召喚法陣機率 / 召喚法陣頭目有25%機率擁有額外一條怪物詞綴 / 擁有額外怪物詞綴的召喚法陣頭目有5% / 機率掉落一顆Fracturing Orb", "增加100%阿茲莫里魂靈機率 / 增加100%阿茲莫里魂靈為聖潔魂靈的機率 / 擊敗魂靈掌控的怪物時，增加50%阿茲莫里魂靈的強化量"], "step": 15, "phase": 2, "choice": "必選「召喚法陣（25%額外詞綴＋5%直接掉破裂石）」", "tip": "惡魔貓重點推薦！淨化區打法陣頭目直接拚 4.3D 破裂石大獎。"}, {"id": "35292", "name": "晶化生長", "short": "精髓2%完美", "icon": "./icons/atlas/EssenceNode1.webp", "x": 169.1, "y": -3098.8, "isStart": false, "isMulti": false, "isSmall": false, "stats": ["精髓怪物有2%機率掉落一個隨機完美精髓", "精髓怪物有25%機率擁有兩倍怪物群大小", "增加30%找到完美精髓的機率", "精髓怪物的召喚物會被強化"], "variants": [], "step": 72, "phase": 4, "choice": null, "tip": "2% 掉隨機完美精髓。"}, {"id": "35678", "name": "神聖祝福", "short": "★選:啟蒙神殿", "icon": "./icons/atlas/ShrinesNode.webp", "x": -393.5, "y": -1007.6, "isStart": false, "isMulti": true, "isSmall": false, "stats": ["增加100%遭遇特定神殿的機率 所選的神殿會為所有神殿膜拜者提供其加成"], "variants": ["增加15%由神殿膜拜者所掉落的物品稀有度 / 追尋神殿", "增加15%神殿膜拜者賦予的經驗值 / 啟蒙神殿", "擊中神殿膜拜者時會獲得等同於15%傷害的額外混沌傷害 / 漆黑神殿"], "step": 3, "phase": 1, "choice": "選「啟蒙神殿」（經驗值 +15% 且全膜拜者送超高經驗）", "tip": "惡魔貓激推起手支線！前期練等衝 78 級穿中配最快（滿等後可隨時免費切「追尋神殿」加掉落）。"}, {"id": "36527", "name": "領主影響", "short": "★王圖+保險箱", "icon": "./icons/atlas/BossNotableDropMoreItems.webp", "x": -654.9, "y": -3480.8, "isStart": false, "isMulti": true, "isSmall": false, "stats": ["為擁有強化地圖頭目的區域增加額外內容"], "variants": ["1個額外保險箱", "1座額外神殿", "1個額外阿茲莫里魂靈"], "step": 13, "phase": 2, "choice": "選「1 個額外保險箱」或「1 座額外神殿」", "tip": "有強化地圖頭目的圖直接白送額外機制。"}, {"id": "38378", "name": "靈觸戰利品", "short": "魂靈+50%魔偶", "icon": "./icons/atlas/AzmeriSpiritsNode.webp", "x": -322.4, "y": -5008.8, "isStart": false, "isMulti": false, "isSmall": false, "stats": ["被附身的怪物增加50%掉落魔偶和儀式通道的機率", "被附身的怪物有0.1%機率會於死亡時釋放魂靈", "+50%阿茲莫里魂靈的最小強化量"], "variants": [], "step": 59, "phase": 4, "choice": null, "tip": "被附身怪物掉落魔偶與儀式通道機率 +50%。"}, {"id": "39067", "name": "民間動亂", "short": "城市多稀有怪", "icon": "./icons/atlas/CityBiome.webp", "x": -654.9, "y": -4626.8, "isStart": false, "isMulti": false, "isSmall": false, "stats": ["增加75%城市區域的稀有怪物群擁有一名額外稀有怪物的機率", "增加6%城市區域中的怪物群大小", "城市區域有15%機率被遺棄並被不死怪物佔據"], "variants": [], "step": 23, "phase": 3, "choice": null, "tip": "城市區多額外稀有怪＋怪群大小，準備串接頂部神點。"}, {"id": "39487", "name": "未見河流", "short": "★選:靈現魂靈", "icon": "./icons/atlas/AzmeriSpiritsNode.webp", "x": -338.0, "y": -1467.8, "isStart": false, "isMulti": true, "isSmall": false, "stats": ["增加100%遭遇特定阿茲莫里魂靈的機率 不會影響遭遇聖潔魂靈的機率", "增加15%由被所選魂靈類型所附身怪物掉落的物品稀有度"], "variants": ["原始魂靈", "野性魂靈", "靈現魂靈"], "step": 56, "phase": 4, "choice": "選「靈現魂靈」", "tip": "靈現魂靈相關產物市價較高。"}, {"id": "39795", "name": "山地精通", "short": "★山地+60%碑牌", "icon": "./icons/atlas/MountainBiome.webp", "x": -989.9, "y": -4244.8, "isStart": false, "isMulti": true, "isSmall": false, "stats": ["選擇一個山地區域中的加成"], "variants": ["增加60%找到的碑牌數量", "增加60%找到的符文數量", "增加8%找到的物品稀有度"], "step": 17, "phase": 2, "choice": "必選「增加 60% 找到的碑牌數量」", "tip": "⭐⭐ 新手脫貧提款機！點出這顆後，在地圖上專走「山地」配 3 輻照碑牌，深淵碑牌 1 顆就能賣 ~16C！"}, {"id": "40290", "name": "共生保險箱", "short": "箱15%開兩次", "icon": "./icons/atlas/StrongboxNotable1.webp", "x": -989.9, "y": -3098.8, "isStart": false, "isMulti": false, "isSmall": false, "stats": ["阿茲莫里魂靈可能會尋找並附身保險箱", "保險箱擁有15%機率可以被開啟兩次", "保險箱可能會骰出現有前綴的進階版本", "保險箱無法為基礎保險箱"], "variants": [], "step": 53, "phase": 4, "choice": null, "tip": "保險箱 15% 可開兩次、不再出現白板基礎保險箱。"}, {"id": "41094", "name": "好奇魂靈", "short": "神殿多怪+雙效", "icon": "./icons/atlas/ShrinesNode.webp", "x": -654.9, "y": -3098.8, "isStart": false, "isMulti": false, "isSmall": false, "stats": ["神殿有10%機率顯化一個阿茲莫里魂靈，且其效果會於魂靈附身一名怪物時重新施加", "神殿會受到額外1群怪物膜拜", "神殿有25%機率擁有一個額外效果"], "variants": [], "step": 11, "phase": 2, "choice": null, "tip": "走左線神殿往上爬，多 1 群膜拜怪＋25% 雙神殿效果。"}, {"id": "43159", "name": "散落的聖物", "short": "神殿機率+300%", "icon": "./icons/atlas/ShrinesNode.webp", "x": -571.2, "y": -798.3, "isStart": false, "isMulti": false, "isSmall": false, "stats": ["增加300%神殿機率", "增加15%由神殿膜拜者所掉落的物品稀有度"], "variants": [], "step": 1, "phase": 1, "choice": null, "tip": "起點往【左二】點出神殿：神殿機率 +300%，刷圖撿 Buff 又快又安全。"}, {"id": "45387", "name": "敗滅晶格", "short": "★精髓25%複製", "icon": "./icons/atlas/EssenceNode1.webp", "x": 154.7, "y": -5179.2, "isStart": false, "isMulti": true, "isSmall": false, "stats": ["選擇一個汙染精髓怪物時的加成"], "variants": ["汙染精髓時無法立即釋放怪物，且總是會變動其精髓", "從被汙染精髓中釋放的怪物有25%機率被複製", "汙染精髓時會額外汙染一次", "汙染精髓時若會釋放稀有怪物，則其會立即被擊殺"], "step": 75, "phase": 4, "choice": "選「25% 複製」或「額外汙染一次」", "tip": "精髓收尾點。"}, {"id": "45795", "name": "隨風而行", "short": "★魂靈不消失", "icon": "./icons/atlas/AzmeriSpiritsNode.webp", "x": -164.8, "y": -3343.8, "isStart": false, "isMulti": true, "isSmall": false, "stats": ["選擇更快或更穩定的阿茲莫里魂靈"], "variants": ["增加50%阿茲莫里魂靈的移動速度", "阿茲莫里魂靈不再於周遭沒有玩家時消失"], "step": 58, "phase": 4, "choice": "選「魂靈不再於周遭無玩家時消失」", "tip": "防止魂靈跑掉浪費。"}, {"id": "45829", "name": "先行者的歷史", "short": "★5王城塞巔峰", "icon": "./icons/atlas/CityBiome.webp", "x": 2.1, "y": -4626.8, "isStart": false, "isMulti": true, "isSmall": false, "stats": ["為你的城市區域選擇一個先行者能量加成"], "variants": ["可以使用額外一枚碑牌 / 減少25%碑牌的固定詞綴效果", "擊敗5名強大地圖頭目時會使城塞頭目達到巔峰之力", "每完成兩張地圖，便會在堡壘內凝聚一枚先行者之力碎片 / 擊敗堡壘首領時，每凝聚一枚先行者之力碎片，便會為周圍一個非城市區域新增一項聯盟或額外內容詞綴"], "step": 25, "phase": 3, "choice": "選「擊敗 5 名強大地圖頭目使城塞頭目達巔峰之力」", "tip": "城塞王多噴 2–3D 危機碎片！（後期打超級肥城市圖時再改選「額外 1 枚碑牌」）。"}, {"id": "46509", "name": "億萬年的惡化", "short": "複製1稀有+門票", "icon": "./icons/atlas/RareMonstersnode.webp", "x": 2.1, "y": -1564.6, "isStart": false, "isMulti": false, "isSmall": false, "stats": ["複製每個區域中的1名稀有怪物", "增加10%地圖頭目掉落的換界石數量", "碑牌同時會增加10%其賦予機制中怪物 掉落的物品稀有度", "增加75%稀有怪物"], "variants": [], "step": 41, "phase": 4, "choice": null, "tip": "⭐ 億萬年的惡化（可提前在 Phase 2 順路補）：每區複製 1 隻稀有怪＋頭目換界石 +10%＋稀有怪 +75%！"}, {"id": "47296", "name": "魔幻之光", "short": "魂靈附王+聖潔", "icon": "./icons/atlas/AzmeriSpiritsNode.webp", "x": -164.8, "y": -1294.6, "isStart": false, "isMulti": false, "isSmall": false, "stats": ["阿茲莫里魂靈可以附身地圖頭目", "阿茲莫里魂靈可以為聖潔魂靈", "增加20%被附身怪物掉落物品的稀有度"], "variants": [], "step": 55, "phase": 4, "choice": null, "tip": "魂靈可附身頭目並變聖潔魂靈。"}, {"id": "47355", "name": "充能符文", "short": "法陣+1詞/雙王", "icon": "./icons/atlas/StoneCircles.webp", "x": 571.1, "y": -1180.8, "isStart": false, "isMulti": false, "isSmall": false, "stats": ["召喚法陣頭目有25%機率擁有一條額外的怪物詞綴", "召喚法陣有10%機率召喚一個額外頭目"], "variants": [], "step": 44, "phase": 4, "choice": null, "tip": "召喚法陣頭目 25% 多 1 條詞綴、10% 召雙頭目（連動破裂石！）。"}, {"id": "47897", "name": "維里迪的犧牲", "short": "魂靈強化+50%", "icon": "./icons/atlas/AzmeriSpiritsNode.webp", "x": -164.8, "y": -3098.8, "isStart": false, "isMulti": false, "isSmall": false, "stats": ["增加50%阿茲莫里魂靈的影響範圍", "增加50%阿茲莫里魂靈的最大強化量", "增加25%擊敗魂靈掌控怪物時阿茲莫里魂靈的強化量", "增加50%擊敗魂靈掌控的魔法怪物時阿茲莫里魂靈的強化量"], "variants": [], "step": 57, "phase": 4, "choice": null, "tip": "擴大魂靈影響範圍與最大強化量。"}, {"id": "49430", "name": "沼澤精通", "short": "★崇高15%變混沌", "icon": "./icons/atlas/SwampBiome.webp", "x": 659.1, "y": -4244.8, "isStart": false, "isMulti": true, "isSmall": false, "stats": ["選擇一個沼澤區域中的加成"], "variants": ["混沌石有30%機率改為掉落崇高石", "崇高石有15%機率改為掉落混沌石", "增加8%怪物群大小"], "step": 21, "phase": 2, "choice": "必選「崇高石有 15% 機率改為掉落混沌石」", "tip": "⭐ 1.0 經濟下 1C ≈ 16.4 Ex，把掉地上的崇高變混沌超賺！"}, {"id": "50672", "name": "宿敵的寶藏", "short": "保險箱詞+掉量", "icon": "./icons/atlas/StrongboxNotable1.webp", "x": -992.4, "y": -5008.8, "isStart": false, "isMulti": false, "isSmall": false, "stats": ["+1稀有保險箱上的最大怪物後綴和總詞綴數量", "保險箱有20%機率為嚴密保險箱", "保險箱增加25%被稀有怪物群看守的機率", "保險箱每有一條詞綴，即增加2%物品數量"], "variants": [], "step": 34, "phase": 3, "choice": null, "tip": "強化保險箱：20% 嚴密保險箱、每詞綴 +2% 物品數量。"}, {"id": "52081", "name": "療癒大地", "short": "淨化怪掉破裂石", "icon": "./icons/atlas/ModifierTier.webp", "x": -654.9, "y": -3862.8, "isStart": false, "isMulti": false, "isSmall": false, "stats": ["已淨化區域中含有額外8群已淨化怪物", "已淨化的怪物有機率掉落破裂石"], "variants": [], "step": 14, "phase": 2, "choice": null, "tip": "⭐ 淨化區多 8 群淨化怪，且淨化怪有機率直接掉「破裂石（~4.3D）」！"}, {"id": "52474", "name": "人群演變", "short": "★選:魔怪+1詞", "icon": "./icons/atlas/ItemQuantityandRarity.webp", "x": -659.9, "y": -2716.8, "isStart": false, "isMulti": true, "isSmall": false, "stats": ["選擇一個魔法怪群加成"], "variants": ["魔法怪物群有25%機率會擁有一條額外詞綴", "增加30%魔法怪物群大小"], "step": 7, "phase": 1, "choice": "選「魔法怪群 25% 機率額外 1 條詞綴」", "tip": "吃滿前面「億萬年的汙染」每詞綴 +5% 稀有度；想怪多好刷也可隨時切「+30% 怪群大小」。"}, {"id": "52475", "name": "沉默秘辛", "short": "沉默秘辛", "icon": "./icons/atlas/LightningDamagenode.webp", "x": 316.9, "y": -2951.0, "isStart": false, "isMulti": false, "isSmall": true, "stats": ["沉默洞穴傳奇地圖中的精髓怪物有20%滿溢 機率含有一個額外精髓"], "variants": [], "step": 0, "phase": 0, "choice": null, "tip": "專屬傳奇地圖小點（4 顆可選，最後有餘點再點）。"}, {"id": "53033", "name": "多維格點", "short": "精髓多稀有怪", "icon": "./icons/atlas/EssenceNode1.webp", "x": 169.1, "y": -1294.6, "isStart": false, "isMulti": false, "isSmall": false, "stats": ["增加50%精髓怪物群含有額外稀有怪物的機率", "增加40%稀有精髓怪物的怪物詞綴機率", "崇高石可以用於為精髓怪物增加額外精髓，最多1個"], "variants": [], "step": 70, "phase": 4, "choice": null, "tip": "精髓怪多稀有怪與詞綴。"}, {"id": "53343", "name": "不規則石塊", "short": "法陣5%致命王", "icon": "./icons/atlas/StoneCircles.webp", "x": 659.1, "y": -3098.8, "isStart": false, "isMulti": false, "isSmall": false, "stats": ["召喚法陣有10%機率被精髓包覆，為頭目增加數個精髓", "總督碑牌同時會增加20%召喚法陣頭目的效用", "非城市區域中的召喚法陣頭目有5%機率改為 召喚一名隨機致命地圖頭目"], "variants": [], "step": 48, "phase": 4, "choice": null, "tip": "非城市召喚法陣 5% 變致命地圖頭目，總督碑牌同步強化法陣頭目。"}, {"id": "53605", "name": "沙漠嫻熟", "short": "沙漠稀有2倍效", "icon": "./icons/atlas/DesertBiome.webp", "x": 155.2, "y": -1952.7, "isStart": false, "isMulti": false, "isSmall": false, "stats": ["增加100%沙漠區域的精髓機率", "增加30%沙漠區域中的精髓為完美精髓的機率", "增加20%沙漠區域內的怪物堅韌", "沙漠區域內的稀有怪物會擁有兩倍的效用"], "variants": [], "step": 42, "phase": 4, "choice": null, "tip": "沙漠嫻熟：沙漠區稀有怪直接「雙倍效用」！（很肥，中後期必補）。"}, {"id": "5401", "name": "森林精通", "short": "★森林+18%稀有", "icon": "./icons/atlas/ForestBiome.webp", "x": 994.1, "y": -4244.8, "isStart": false, "isMulti": true, "isSmall": false, "stats": ["選擇一個森林區域中的加成"], "variants": ["增加60%找到的未切割寶石", "增加60%找到族裔輔助的機率", "增加18%稀有怪物"], "step": 37, "phase": 3, "choice": "選「增加 18% 稀有怪物」（或「+60% 族裔輔助機率」）", "tip": "森林地形額外收益。"}, {"id": "54111", "name": "沙漠精通", "short": "★沙漠+10%效用", "icon": "./icons/atlas/DesertBiome.webp", "x": 324.1, "y": -4244.8, "isStart": false, "isMulti": true, "isSmall": false, "stats": ["選擇一個沙漠區域中的加成"], "variants": ["富豪石有20%機率改為掉落點金石", "點金石有20%機率改為掉落富豪石", "增加10%怪物效用"], "step": 22, "phase": 2, "choice": "選「增加 10% 怪物效用」", "tip": "沙漠地形加效用，之後配合法里登城市轉沙漠吃滿。"}, {"id": "54245", "name": "艾茲麥的歷史", "short": "★選:轉沼澤混", "icon": "./icons/atlas/CityBiome.webp", "x": -181.4, "y": -4810.4, "isStart": false, "isMulti": true, "isSmall": false, "stats": ["艾茲麥城市同時被視為另一個生物群系"], "variants": ["草原", "沼澤"], "step": 27, "phase": 3, "choice": "必選「沼澤」", "tip": "讓艾茲麥城市同步享受「崇高石 15% 改掉混沌石」！"}, {"id": "54341", "name": "石上之血", "short": "★選:法陣強王", "icon": "./icons/atlas/StoneCircles.webp", "x": 399.4, "y": -1009.0, "isStart": false, "isMulti": true, "isSmall": false, "stats": ["召喚法陣會召喚怪群或一名更強大的頭目"], "variants": ["召喚法陣的頭目很強大", "召喚法陣的符文會由2群隨機怪物看守"], "step": 45, "phase": 4, "choice": "選「召喚法陣的頭目很強大」", "tip": "頭目升級為強化頭目，掉落跟換界石都更多。"}, {"id": "55675", "name": "所選之道", "short": "★法陣機率+300%", "icon": "./icons/atlas/StreamOfConsciousnessKeystone.webp", "x": 2.1, "y": -3632.6, "isStart": false, "isMulti": true, "isSmall": false, "stats": ["增加300%特定內容種類的機率"], "variants": ["保險箱", "神殿", "阿茲莫里魂靈", "盜賊流亡者", "精髓", "召喚法陣"], "step": 39, "phase": 3, "choice": "選「召喚法陣」或「保險箱」", "tip": "所選內容出現機率直接 +300%。"}, {"id": "55797", "name": "碎裂提問", "short": "碎裂提問", "icon": "./icons/atlas/LightningDamagenode.webp", "x": -242.9, "y": -2716.8, "isStart": false, "isMulti": false, "isSmall": true, "stats": ["破裂迷湖地圖內的稀有怪物有1%機率掉落額外破碎幻鏡飾品物品"], "variants": [], "step": 0, "phase": 0, "choice": null, "tip": "專屬傳奇地圖小點（4 顆可選，最後有餘點再點）。"}, {"id": "56321", "name": "季節賜福", "short": "神殿效/時+50%", "icon": "./icons/atlas/ShrinesNode.webp", "x": -566.8, "y": -1181.0, "isStart": false, "isMulti": false, "isSmall": false, "stats": ["增加50%神殿賦予的增益持續時間", "增加50%神殿賦予的增益效果", "神殿的膜拜者有33%機率為魔法"], "variants": [], "step": 2, "phase": 1, "choice": null, "tip": "神殿效果＋持續時間都 +50%，前期清圖手感大升級。"}, {"id": "56668", "name": "聖母之力", "short": "碑牌互強+5%", "icon": "./icons/atlas/RareMonstersnode.webp", "x": -657.9, "y": -5390.8, "isStart": false, "isMulti": false, "isSmall": false, "stats": ["增加15%地圖頭目掉落物品數量", "增加12%找到的物品稀有度", "地圖區域每被一個碑牌影響，即增加5%碑牌的固定詞綴效果"], "variants": [], "step": 32, "phase": 3, "choice": null, "tip": "⭐⭐ 頂部三大神點之一：頭目物品數量 +15%、每個碑牌再 +5% 碑牌固定詞綴效果。"}, {"id": "58273", "name": "卓越之境", "short": "★解鎖點金碑牌", "icon": "./icons/atlas/GemlingSkillsAdditionalSupport.webp", "x": 2.1, "y": -3862.8, "isStart": false, "isMulti": false, "isSmall": false, "stats": ["你的碑牌可以被升級成稀有等級並+1最大詞綴數量", "可以找到卓越武器和護甲", "增加15%地圖頭目掉落的換界石數量"], "variants": [], "step": 16, "phase": 2, "choice": null, "tip": "⭐⭐ 質變核心！解鎖「碑牌升級稀有＋1詞綴（點金碑牌）」、開放掉卓越裝、頭目換界石 +15%。"}, {"id": "58856", "name": "吟遊匠人", "short": "稀有箱前後+1", "icon": "./icons/atlas/StrongboxNotable1.webp", "x": -808.3, "y": -1069.4, "isStart": false, "isMulti": false, "isSmall": false, "stats": ["+1稀有保險箱上的最大怪物前綴和總詞綴數量", "+1稀有保險箱上的最大怪物後綴和總詞綴數量", "秘術、製圖師、工匠和研究者的保險箱可以骰出使含有物品隨機改變物品種類的額外前綴", "保險箱增加50%被魔法怪物群看守的機率"], "variants": [], "step": 51, "phase": 4, "choice": null, "tip": "稀有保險箱前/後綴各 +1。"}, {"id": "59620", "name": "適應性生物學", "short": "稀有+1詞+10%碑", "icon": "./icons/atlas/RareMonstersnotable.webp", "x": -490.9, "y": -2328.6, "isStart": false, "isMulti": false, "isSmall": false, "stats": ["增加10%地圖頭目掉落的換界石數量", "+1稀有怪物的最大怪物詞綴 每一怪物詞綴會賦予增加至少100%掉落物品的稀有度", "增加65%稀有怪物的怪物詞綴機率", "增加10%找到的碑牌數量"], "variants": [], "step": 6, "phase": 1, "choice": null, "tip": "⭐ 必點！頭目換界石再 +10%、稀有怪多 1 條詞綴（掉寶翻倍）、碑牌數量 +10%。"}, {"id": "62587", "name": "腐化之心", "short": "★腐化滿詞箱", "icon": "./icons/atlas/Blood2.webp", "x": 993.1, "y": -3862.8, "isStart": false, "isMulti": true, "isSmall": false, "stats": ["在腐化區域中為特定內容類型選擇一項加成"], "variants": ["增加100%盜賊流亡者機率 / 盜賊流亡者會被汙染", "增加100%精髓機率 / 腐化區域內的精髓怪物會擁有一個額外精髓", "增加100%保險箱機率 / 保險箱會為稀有、已汙染、且擁有最大詞綴數量 / 保險箱每有一條詞綴，即增加2%物品數量"], "step": 61, "phase": 4, "choice": "選「保險箱（必為稀有已汙染滿詞綴）」", "tip": "腐化區開箱超肥。"}, {"id": "62781", "name": "草原嫻熟", "short": "草原+6%怪群", "icon": "./icons/atlas/GrassBiome.webp", "x": -150.9, "y": -1952.7, "isStart": false, "isMulti": false, "isSmall": false, "stats": ["增加100%草原區域的阿茲莫里魂靈機率", "增加6%草原區域中的怪物群大小", "增加20%草原區域中阿茲莫里魂靈為聖潔魂靈的機率", "草原區域中的召喚法陣有10%機率同時召喚一個阿茲莫里魂靈"], "variants": [], "step": 40, "phase": 4, "choice": null, "tip": "從適應性生物學往下接通「草原嫻熟」，準備拿中路神點「億萬年的惡化」。"}, {"id": "63810", "name": "精髓探測", "short": "★選:高價精髓", "icon": "./icons/atlas/EssenceNode1.webp", "x": 342.3, "y": -1467.8, "isStart": false, "isMulti": true, "isSmall": false, "stats": ["增加150%找到特定精髓類型的機率"], "variants": ["高階肉體精髓和完美肉體精髓", "高階心智精髓和完美心智精髓", "高階強化精髓和完美強化精髓", "高階磨礪精髓和完美磨礪精髓", "高階/完美烈焰精髓和高階/完美隔絕精髓", "高階/完美寒冰精髓和高階/完美解凍精髓", "高階/完美電能精髓和高階/完美接地精髓", "高階毀滅精髓和完美毀滅精髓"], "step": 71, "phase": 4, "choice": "依市價選「生命／速度／混沌」", "tip": "隨時可切。"}, {"id": "64253", "name": "傳說之戰", "short": "★流亡者掉飾品", "icon": "./icons/atlas/AnarchyNotable3.webp", "x": 993.1, "y": -3343.8, "isStart": false, "isMulti": true, "isSmall": false, "stats": ["增加200%盜賊流亡者使用特定傳奇的機率"], "variants": ["武器", "護甲", "飾品"], "step": 67, "phase": 4, "choice": "必選「飾品」", "tip": "有機會拚出高價傳奇魔符／飾品。"}, {"id": "64675", "name": "瓦爾的歷史", "short": "★選:水域/森林", "icon": "./icons/atlas/CityBiome.webp", "x": 185.5, "y": -4810.1, "isStart": false, "isMulti": true, "isSmall": false, "stats": ["瓦爾城市同時被視為另一個生物群系"], "variants": ["森林", "水域"], "step": 28, "phase": 3, "choice": "選「水域」（多通貨箱）或「森林」（多稀有怪）", "tip": "讓瓦爾城市享雙生態加成。"}, {"id": "64838", "name": "死敵崛起", "short": "★選:稀有+25%效", "icon": "./icons/atlas/RareMonstersnode.webp", "x": 2.1, "y": -2716.8, "isStart": false, "isMulti": true, "isSmall": false, "stats": ["選擇一個稀有怪物加成"], "variants": ["你地圖內的稀有怪物增加25%效用", "增加50%稀有怪物的怪物詞綴機率", "增加75%你地圖內的稀有怪物群擁有一名額外稀有怪物的機率", "增加15%稀有怪物掉落的物品稀有度"], "step": 8, "phase": 1, "choice": "選「稀有怪物 +25% 效用」（剛進異界覺得怪太硬可先切「+15% 掉落稀有度」）", "tip": "多選分支可隨時免費換！效用越高掉落越肥，穿受祈聖君後切回 +25% 效用。"}, {"id": "717", "name": "草原精通", "short": "★草原+20%效用", "icon": "./icons/atlas/GrassBiome.webp", "x": -319.9, "y": -4244.8, "isStart": false, "isMulti": true, "isSmall": false, "stats": ["選擇一個草原區域中的加成"], "variants": ["基礎通貨有12%機率升級為高階通貨", "高階通貨有6%機率升級為完美通貨", "增加20%怪物效用"], "step": 19, "phase": 2, "choice": "選「增加 20% 怪物效用」", "tip": "草原地形免費多 20% 效用。"}, {"id": "8064", "name": "衣著華麗", "short": "流亡者+20%傳奇", "icon": "./icons/atlas/AnarchyNotable3.webp", "x": 812.5, "y": -1069.4, "isStart": false, "isMulti": false, "isSmall": false, "stats": ["增加15%盜賊流亡者掉落的物品稀有度", "盜賊流亡者的物品擁有最大插槽數量", "增加20%盜賊流亡者裝備傳奇物品的機率"], "variants": [], "step": 63, "phase": 4, "choice": null, "tip": "流亡者裝備最大插槽、傳奇機率 +20%。"}, {"id": "8652", "name": "匠人準則", "short": "★箱不加前綴", "icon": "./icons/atlas/StrongboxNotable1.webp", "x": -979.7, "y": -898.0, "isStart": false, "isMulti": true, "isSmall": false, "stats": ["允許鐵匠的、護甲師的、和基礎保險箱可骰出使掉落物品需求特定能力值的前綴", "增加20%鐵匠、護甲匠、和基礎保險箱中內含物品的品質"], "variants": ["力量", "敏捷", "智慧", "沒有額外前綴詞綴"], "step": 52, "phase": 4, "choice": "選「沒有額外前綴詞綴」", "tip": "惡魔貓實測防汙染好前綴，單純拿 +20% 品質。"}, {"id": "9153", "name": "珍貴貯藏箱", "short": "保險箱+300%", "icon": "./icons/atlas/StrongboxNotable1.webp", "x": -815.0, "y": -686.3, "isStart": false, "isMulti": false, "isSmall": false, "stats": ["增加300%保險箱機率", "保險箱會被額外1個怪物群看守"], "variants": [], "step": 50, "phase": 4, "choice": null, "tip": "保險箱機率 +300%。"}, {"id": "9447", "name": "德爾溫的追蹤", "short": "魂靈+300%", "icon": "./icons/atlas/AzmeriSpiritsNode.webp", "x": -166.5, "y": -930.6, "isStart": false, "isMulti": false, "isSmall": false, "stats": ["增加300%阿茲莫里魂靈機率", "增加10%魂靈掌控怪物掉落物品的稀有度"], "variants": [], "step": 54, "phase": 4, "choice": null, "tip": "阿茲莫里魂靈機率 +300%。"}, {"id": "9735", "name": "沼澤嫻熟", "short": "沼澤稀有15%王", "icon": "./icons/atlas/SwampBiome.webp", "x": 490.2, "y": -1952.7, "isStart": false, "isMulti": false, "isSmall": false, "stats": ["增加100%沼澤區域的召喚法陣機率", "沼澤區域中的稀有怪物有15%機率會被一名隨機地圖頭目取代", "每擁有一條怪物詞綴，即增加5%沼澤區域中傳奇怪物掉落的物品稀有度", "增加12%沼澤區域中傳奇怪物掉落的物品稀有度"], "variants": [], "step": 47, "phase": 4, "choice": null, "tip": "沼澤嫻熟：召喚法陣 +100%、稀有怪 15% 變隨機地圖頭目。"}], "edges": [["45829", "54245"], ["36527", "55675"], ["32649", "55675"], ["35292", "52475"], ["28472", "33009"], ["45795", "47897"], ["26531", "38378"], ["14472", "41094"], ["26077", "47355"], ["1621", "47355"], ["47355", "54341"], ["16758", "25768"], ["16758", "21512"], ["16758", "53343"], ["16758", "1948"], ["46509", "53605"], ["21512", "53605"], ["38378", "39067"], ["38378", "56668"], ["55797", "64838"], ["23554", "29194"], ["17073", "29194"], ["20254", "29194"], ["16378", "29194"], ["17096", "59620"], ["17096", "23851"], ["36527", "47897"], ["47897", "64838"], ["2427", "52081"], ["52081", "58273"], ["52081", "717"], ["35272", "52081"], ["36527", "52081"], ["39795", "52081"], ["53033", "63810"], ["23851", "58856"], ["16895", "23851"], ["23851", "56321"], ["20254", "28472"], ["58856", "9153"], ["25703", "9153"], ["59620", "62781"], ["59620", "64838"], ["52474", "59620"], ["16895", "59620"], ["32649", "53343"], ["23554", "56668"], ["28472", "45829"], ["28472", "5401"], ["28472", "54111"], ["28472", "49430"], ["16378", "28472"], ["17073", "28472"], ["39067", "50672"], ["50672", "56668"], ["26988", "35292"], ["30270", "45829"], ["13897", "5401"], ["13897", "54111"], ["13897", "58273"], ["13897", "62587"], ["13897", "49430"], ["13897", "32649"], ["10745", "53033"], ["46509", "53033"], ["10745", "25703"], ["25703", "43159"], ["43159", "56321"], ["2427", "39067"], ["25703", "26077"], ["25703", "9447"], ["1963", "25703"], ["35292", "64838"], ["21512", "64838"], ["20023", "39067"], ["20023", "56668"], ["35678", "56321"], ["39067", "45829"], ["45829", "64675"], ["46509", "62781"], ["22380", "52474"], ["25768", "32649"], ["32649", "35292"], ["47296", "9447"], ["17073", "45387"], ["1242", "8064"], ["1963", "8064"], ["1621", "8064"], ["39487", "47296"], ["39067", "39795"], ["46509", "47296"], ["58856", "8652"], ["33910", "39067"], ["39067", "717"], ["1621", "9735"], ["21512", "9735"], ["14747", "1621"], ["14747", "21512"], ["36527", "41094"], ["41094", "52474"], ["36527", "40290"], ["40290", "52474"], ["25768", "64253"]], "bounds": {"minX": -1242.4, "maxX": 1244.1, "minY": -5710.3, "maxY": -237.3}};
+const ATLAS = {"nodes": [{"id": "10745", "name": "戒律的餘波", "short": "精髓+300%", "icon": "./icons/atlas/EssenceNode1.webp", "x": 170.8, "y": -930.6, "isStart": false, "isMulti": false, "isSmall": false, "stats": ["增加300%精髓機率", "精髓怪物有15%機率擁有一個額外精髓"], "variants": [], "step": 69, "phase": 4, "choice": null, "tip": "精髓價格 1.0 較低，放最後再點滿即可。"}, {"id": "1242", "name": "裝備精良的對手", "short": "★流亡者力/敏", "icon": "./icons/atlas/AnarchyNotable3.webp", "x": 988.0, "y": -894.0, "isStart": false, "isMulti": true, "isSmall": false, "stats": ["增加100%盜賊流亡者使用需求特定能力值物品的機率", "增加20%由所選能力值盜賊流亡者掉落的物品稀有度"], "variants": ["力量", "敏捷", "智慧"], "step": 64, "phase": 4, "choice": "選「敏捷」或「力量」", "tip": "看當季熱門基底調整。"}, {"id": "13897", "name": "浩劫覺醒", "short": "腐化稀有+詞綴", "icon": "./icons/atlas/Blood2.webp", "x": 659.1, "y": -3862.8, "isStart": false, "isMulti": false, "isSmall": false, "stats": ["具有地圖頭目的地區在進入時有20%機率含有腐化", "增加35%腐化聖域中的稀有怪物詞綴機率", "增加65%已汙染區域中稀有怪物的怪物詞綴機率"], "variants": [], "step": 20, "phase": 2, "choice": null, "tip": "從卓越之境往右接通「浩劫覺醒」，強化腐化圖稀有怪詞綴。"}, {"id": "14472", "name": "傳說對決", "short": "★見王重施神殿", "icon": "./icons/atlas/ShrinesNode.webp", "x": -442.7, "y": -2976.3, "isStart": false, "isMulti": true, "isSmall": false, "stats": ["為地圖頭目增加一個神殿加成"], "variants": ["神殿有25%機率在進入頭目競技場時重新施加其增益", "神殿在啟動時有25%機率會改為施加在頭目身上，賦予其額外一層獎勵"], "step": 12, "phase": 2, "choice": "必選「神殿 25% 機率進頭目戰重施增益」", "tip": "⚠️ 切勿選施加在頭目身上，遇到回復神殿會害王打不死！"}, {"id": "14747", "name": "森林嫻熟", "short": "森林10%獵場", "icon": "./icons/atlas/ForestBiome.webp", "x": 825.2, "y": -1952.7, "isStart": false, "isMulti": false, "isSmall": false, "stats": ["增加100%森林區域的盜賊流亡者機率", "森林區域有10%機率成為盜賊流亡者獵場", "森林區域中被附身的Beasts每一賦能，即擁有0.1%機率於死亡時釋放魂靈", "增加30%森林區域中的稀有怪物"], "variants": [], "step": 65, "phase": 4, "choice": null, "tip": "森林流亡者 +100%、10% 變盜賊獵場（1.0.1 新增蝙蝠魔偶產地！）。"}, {"id": "1621", "name": "億萬年的宰制", "short": "總督碑+換界石", "icon": "./icons/atlas/BossMapDrops.webp", "x": 664.1, "y": -1564.6, "isStart": false, "isMulti": false, "isSmall": false, "stats": ["增加20%你地圖內地圖頭目掉落物品的稀有度", "強大地圖頭目可以掉落總督先行者碑牌", "增加10%地圖頭目掉落的換界石數量", "增加15%傳奇怪物掉落物品的稀有度"], "variants": [], "step": 46, "phase": 4, "choice": null, "tip": "⭐ 億萬年的宰制：解鎖掉落「總督先行者碑牌」＋頭目換界石再 +10%！"}, {"id": "16378", "name": "當地名人", "short": "城流亡+卓越裝", "icon": "./icons/atlas/AnarchyNotable3.webp", "x": 994.1, "y": -5008.8, "isStart": false, "isMulti": false, "isSmall": false, "stats": ["增加100%城市區域的盜賊流亡者機率", "城市區域中的盜賊流亡者有15%機率成對出現", "地圖每有一條固定詞綴，即增加6%盜賊流亡者掉落的物品稀有度", "增加100%盜賊流亡者掉落卓越物品的機率"], "variants": [], "step": 68, "phase": 4, "choice": null, "tip": "城市流亡者 +100%、卓越物品 +100%。"}, {"id": "16758", "name": "前途旅程", "short": "★選:全怪+25%效", "icon": "./icons/atlas/RareMonstersnode.webp", "x": 664.1, "y": -2716.8, "isStart": false, "isMulti": true, "isSmall": false, "stats": ["選擇怪物群大小、效用、或稀有度"], "variants": ["增加10%怪物群大小", "你地圖內的怪物增加25%效用", "map item drop rarity +% 15"], "step": 10, "phase": 1, "choice": "選「怪物 +25% 效用」（初期怕死可先切「+15% 物品稀有度」）", "tip": "全圖怪物效用大增，跟死敵崛起疊起來開始有感噴通貨。"}, {"id": "16895", "name": "水域嫻熟", "short": "水域神殿+魔詞", "icon": "./icons/atlas/WaterBiome.webp", "x": -485.9, "y": -1952.7, "isStart": false, "isMulti": false, "isSmall": false, "stats": ["增加100%水域區域中的神殿機率", "水域區域中的魔法怪物群有25%機率擁有一條額外詞綴", "增加20%水域區域中的魔法怪物", "水域區域中的神殿會受到額外1群怪物膜拜"], "variants": [], "step": 49, "phase": 4, "choice": null, "tip": "水域嫻熟：水域魔法怪群 25% 多 1 條詞綴＋神殿 +100%。"}, {"id": "17073", "name": "激化能量", "short": "瓦爾城+1精髓", "icon": "./icons/atlas/EssenceNode1.webp", "x": 324.1, "y": -5008.8, "isStart": false, "isMulti": false, "isSmall": false, "stats": ["瓦爾城市含有額外1個精髓", "腐化精髓時有37%機率使其額外汙染一次", "地圖每有一個固定詞綴，精髓怪物即有10%滿溢機率 掉落擁有一個額外精髓", "被附身的精髓怪物有0.5%機率會於死亡時釋放魂靈"], "variants": [], "step": 74, "phase": 4, "choice": null, "tip": "瓦爾城市多 1 精髓。"}, {"id": "17096", "name": "山地嫻熟", "short": "山地+20%掉量", "icon": "./icons/atlas/MountainBiome.webp", "x": -820.9, "y": -1952.7, "isStart": false, "isMulti": false, "isSmall": false, "stats": ["增加100%山地區域的保險箱機率", "增加20%山地區域中找到的物品數量", "增加60%山地區域的神殿賦予的增益效果", "山地區域中的保險箱會賦予一個隨機神殿增益"], "variants": [], "step": 5, "phase": 1, "choice": null, "tip": "往左走「山地嫻熟」：山地區域物品數量 +20%、神殿效果 +60%、開箱送神殿 Buff。"}, {"id": "1948", "name": "進階獎勵", "short": "進階獎勵", "icon": "./icons/atlas/LightningDamagenode.webp", "x": 414.1, "y": -2716.8, "isStart": false, "isMulti": false, "isSmall": true, "stats": ["增加35%禪意時刻中無名先知提供的傳奇物品選項"], "variants": [], "step": 0, "phase": 0, "choice": null, "tip": "專屬傳奇地圖小點（4 顆可選，最後有餘點再點）。"}, {"id": "1963", "name": "同道流亡者", "short": "流亡者+300%", "icon": "./icons/atlas/AnarchyNotable3.webp", "x": 819.3, "y": -686.3, "isStart": false, "isMulti": false, "isSmall": false, "stats": ["增加300%盜賊流亡者機率", "盜賊流亡者有10%機率額外掉落一個換界石"], "variants": [], "step": 62, "phase": 4, "choice": null, "tip": "盜賊流亡者機率 +300%，10% 額外掉換界石。"}, {"id": "20023", "name": "聚集群眾", "short": "神殿必配稀有怪", "icon": "./icons/atlas/ShrinesNode.webp", "x": -657.4, "y": -5008.8, "isStart": false, "isMulti": false, "isSmall": false, "stats": ["法里登城市含有額外1個神殿", "神殿有10%機率被一名盜賊流亡者膜拜", "神殿會受到至少一個稀有怪物群膜拜"], "variants": [], "step": 33, "phase": 3, "choice": null, "tip": "補神殿強化：法里登城市多 1 座神殿，且神殿必被稀有怪群膜拜。"}, {"id": "20254", "name": "符文之主", "short": "城法陣5%城塞王", "icon": "./icons/atlas/StoneCircles.webp", "x": 659.1, "y": -5008.8, "isStart": false, "isMulti": false, "isSmall": false, "stats": ["艾茲麥城市含有一個召喚法陣 艾茲麥城市含有個重啟符文", "增加100%城市區域中含有召喚法陣的機率", "城市區域中的召喚法陣有5%機率會改為召喚一名隨機城塞頭目"], "variants": [], "step": 29, "phase": 3, "choice": null, "tip": "⭐ 城市區域召喚法陣 5% 直接召出「城塞頭目」噴 2–3D 危機碎片！"}, {"id": "21512", "name": "突變怪物", "short": "稀有+1詞+10%碑", "icon": "./icons/atlas/RareMonstersnotable.webp", "x": 495.1, "y": -2328.6, "isStart": false, "isMulti": false, "isSmall": false, "stats": ["增加10%地圖頭目掉落的換界石數量", "+1稀有怪物的最大怪物詞綴 每一怪物詞綴會賦予增加至少100%掉落物品的稀有度", "增加65%稀有怪物的怪物詞綴機率", "增加10%找到的碑牌數量"], "variants": [], "step": 9, "phase": 1, "choice": null, "tip": "⭐ 換界石再 +10%、碑牌數量再 +10%、稀有怪最大詞綴再 +1！"}, {"id": "22380", "name": "蒼翠生長", "short": "蒼翠生長", "icon": "./icons/atlas/LightningDamagenode.webp", "x": -899.9, "y": -2716.8, "isStart": false, "isMulti": false, "isSmall": true, "stats": ["增加15%純淨樂園中的怪物群數量"], "variants": [], "step": 0, "phase": 0, "choice": null, "tip": "專屬傳奇地圖小點（4 顆可選，最後有餘點再點）。"}, {"id": "23554", "name": "神性之力", "short": "★碑+1詞/8%免耗", "icon": "./icons/atlas/ItemQuantityandRarity.webp", "x": 2.1, "y": -5520.3, "isStart": false, "isMulti": false, "isSmall": false, "stats": ["你的碑牌可以被升級成稀有等級並+1最大詞綴數量", "8%於開啟地圖時不消耗使用的碑牌", "異常地圖頭目有15%機率會額外掉落一個在不同異常地圖中找到的族裔輔助"], "variants": [], "step": 31, "phase": 3, "choice": null, "tip": "⭐⭐ 頂部最終神點：碑牌再 +1 最大詞綴，8% 開圖不消耗碑牌，異常圖頭目機率噴族裔輔助！"}, {"id": "23851", "name": "億萬年的汙染", "short": "輻照碑+換界石", "icon": "./icons/atlas/ItemQuantityandRarity.webp", "x": -659.9, "y": -1564.6, "isStart": false, "isMulti": false, "isSmall": false, "stats": ["現在可以找到輻照先行者碑牌", "魔法怪物每擁有一條怪物詞綴，即增加5%掉落的物品稀有度", "增加10%地圖頭目掉落的換界石數量", "增加110%魔法怪物"], "variants": [], "step": 4, "phase": 1, "choice": null, "tip": "⭐ 核心必搶！解鎖掉落「輻照先行者碑牌」＋頭目換界石 +10%＋魔法怪 +110%。"}, {"id": "2427", "name": "水域精通", "short": "★水域+20%通貨", "icon": "./icons/atlas/WaterBiome.webp", "x": -654.9, "y": -4244.8, "isStart": false, "isMulti": true, "isSmall": false, "stats": ["選擇一個水域區域中的加成"], "variants": ["增加20%寶箱含有的通貨", "增加20%寶箱含有的飾品", "增加60%找到的金幣"], "step": 18, "phase": 2, "choice": "選「增加 20% 寶箱含有的通貨」（缺金幣可隨時切「+60% 金幣」）", "tip": "走水域地圖時開箱多噴通貨。"}, {"id": "25703", "name": "輿圖起點", "short": "起點", "icon": "./icons/atlas/MasteryBlank.webp", "x": 2.1, "y": -467.3, "isStart": true, "isMulti": false, "isSmall": false, "stats": [], "variants": [], "step": 0, "phase": 0, "choice": null, "tip": "專屬傳奇地圖小點（4 顆可選，最後有餘點再點）。"}, {"id": "25768", "name": "非凡聯盟", "short": "流亡者5%掉碑", "icon": "./icons/atlas/AnarchyNotable3.webp", "x": 994.1, "y": -3098.8, "isStart": false, "isMulti": false, "isSmall": false, "stats": ["盜賊流亡者有5%機率掉落一個額外碑牌", "盜賊流亡者有5%機率逃亡至鄰近地圖並升級其裝備", "盜賊流亡者有10%機率成對出現"], "variants": [], "step": 66, "phase": 4, "choice": null, "tip": "流亡者 5% 多掉碑牌、10% 成對出現。"}, {"id": "26077", "name": "瑟雷的遺產", "short": "召喚法陣+300%", "icon": "./icons/atlas/StoneCircles.webp", "x": 575.5, "y": -798.3, "isStart": false, "isMulti": false, "isSmall": false, "stats": ["增加300%召喚法陣機率", "完成召喚法陣時有10%機率將相鄰地圖的頭目升級成強化地圖頭目"], "variants": [], "step": 43, "phase": 4, "choice": null, "tip": "下路右二「瑟雷的遺產」：召喚法陣機率 +300%，10% 幫鄰圖升級強化頭目。"}, {"id": "26531", "name": "聖潔樹液", "short": "★聖潔魂靈+25%", "icon": "./icons/atlas/AzmeriSpiritsNode.webp", "x": -152.9, "y": -5179.2, "isStart": false, "isMulti": true, "isSmall": false, "stats": ["選擇一個聖潔或強化阿茲莫里魂靈加成"], "variants": ["增加25%你地圖內的阿茲莫里魂靈為聖潔魂靈的機率", "減少20%被聖潔魂靈附身的怪物死亡時釋放魂靈的機率 / 當一名怪物被聖潔魂靈附身時，其同時會被一個隨機魂靈附身", "增加50%擊敗魂靈掌控怪物時阿茲莫里魂靈的強化量"], "step": 60, "phase": 4, "choice": "選「+25% 聖潔魂靈機率」或「+50% 強化量」", "tip": "收尾補魂靈品質。"}, {"id": "26988", "name": "晶化模塊", "short": "★選:迅捷/命令", "icon": "./icons/atlas/EssenceNode1.webp", "x": 169.1, "y": -3343.8, "isStart": false, "isMulti": true, "isSmall": false, "stats": ["增加150%找到特定精髓類型的機率"], "variants": ["高階戰鬥精髓和完美戰鬥精髓", "高階巫術精髓和完美巫術精髓", "高階/完美迅捷精髓和高階/完美輕快精髓", "高階無限精髓和完美無限精髓", "高階探尋精髓和完美探尋精髓", "高階豐裕精髓和完美豐裕精髓", "高階命令精髓和完美命令精髓"], "step": 73, "phase": 4, "choice": "選「迅捷／輕快」或「命令（盟友）」", "tip": "隨時可切。"}, {"id": "28472", "name": "民生安樂", "short": "城市入侵出王", "icon": "./icons/atlas/CityBiome.webp", "x": 659.1, "y": -4626.8, "isStart": false, "isMulti": false, "isSmall": false, "stats": ["城市區域有20%機率被另外一個勢力入侵", "被入侵的城市有20%機率含有一名與地圖頭目戰鬥的入侵城塞頭目", "增加30%城市區域中人形怪物掉落卓越物品的機率", "增加20%城市區域中的稀有怪物擁有怪物詞綴的機率"], "variants": [], "step": 24, "phase": 3, "choice": null, "tip": "城市區 20% 被入侵，有機會出城塞頭目＋30% 卓越物品。"}, {"id": "29194", "name": "聖祖之力", "short": "碑牌強化換界石", "icon": "./icons/atlas/BossMapDrops.webp", "x": 659.1, "y": -5390.8, "isStart": false, "isMulti": false, "isSmall": false, "stats": ["每有一個影響地圖區域的碑牌，即增加3%你換界石的固定詞綴效果", "地圖每有一條固定詞綴，即增加2%怪物掉落的物品稀有度", "增加18%傳奇怪物掉落物品的稀有度", "增加20%你地圖內的傳奇怪物掉落卓越物品的機率"], "variants": [], "step": 30, "phase": 3, "choice": null, "tip": "⭐⭐ 頂部三大神點之一：每個碑牌 +3% 換界石詞綴效果，全面放大地圖收益。"}, {"id": "30270", "name": "法里登的歷史", "short": "★選:沙漠/山地", "icon": "./icons/atlas/CityBiome.webp", "x": 5.8, "y": -4367.8, "isStart": false, "isMulti": true, "isSmall": false, "stats": ["法里登城市同時被視為另一個生物群系"], "variants": ["沙漠", "山地"], "step": 26, "phase": 3, "choice": "選「沙漠」（加效用）或農碑牌期間選「山地」（+60% 碑牌）", "tip": "讓法里登城市同時吃到沙漠／山地精通的雙重加成。"}, {"id": "32649", "name": "領主界域", "short": "★王圖+召喚法陣", "icon": "./icons/atlas/BossNotableGrantMoreExperience.webp", "x": 659.1, "y": -3480.8, "isStart": false, "isMulti": true, "isSmall": false, "stats": ["為擁有強化地圖頭目的區域增加額外內容"], "variants": ["1個額外精髓", "一個召喚法陣 / 個重啟符文", "1名額外盜賊流亡者"], "step": 38, "phase": 3, "choice": "選「召喚法陣」", "tip": "強化頭目地圖多送召喚法陣，連動破裂石與城塞王。"}, {"id": "33009", "name": "先行者勢力", "short": "遠古詞50%擴散", "icon": "./icons/atlas/CityBiome.webp", "x": 993.1, "y": -4626.8, "isStart": false, "isMulti": false, "isSmall": false, "stats": ["在完成遠古詞綴地圖時，有50%機率為相鄰的一張地圖添加一條遠古詞綴"], "variants": [], "step": 36, "phase": 3, "choice": null, "tip": "打完遠古詞綴圖 50% 機率再往鄰圖擴散 1 條。"}, {"id": "33910", "name": "先行者尖塔", "short": "高塔+3遠古詞", "icon": "./icons/atlas/KiracNotable4.webp", "x": -988.9, "y": -4626.8, "isStart": false, "isMulti": false, "isSmall": false, "stats": ["增加33%先行者高塔的揭露範圍", "完成先行者烽塔時會為周遭3張不同的地圖添加3條遠古詞綴"], "variants": [], "step": 35, "phase": 3, "choice": null, "tip": "先行者高塔揭露範圍 +33%，打完送周遭 3 圖遠古詞綴。"}, {"id": "35272", "name": "淨化的恩賜", "short": "★法陣5%破裂石", "icon": "./icons/atlas/ModifierTier.webp", "x": -989.0, "y": -3862.8, "isStart": false, "isMulti": true, "isSmall": false, "stats": ["在已淨化區域中為特定內容類型選擇一項加成"], "variants": ["增加100%神殿機率 / 增加50%神殿所賦予的增益效果 / 神殿有25%機率擁有一個額外效果", "增加100%召喚法陣機率 / 召喚法陣頭目有25%機率擁有額外一條怪物詞綴 / 擁有額外怪物詞綴的召喚法陣頭目有5% / 機率掉落一顆Fracturing Orb", "增加100%阿茲莫里魂靈機率 / 增加100%阿茲莫里魂靈為聖潔魂靈的機率 / 擊敗魂靈掌控的怪物時，增加50%阿茲莫里魂靈的強化量"], "step": 15, "phase": 2, "choice": "必選「召喚法陣（25%額外詞綴＋5%直接掉破裂石）」", "tip": "惡魔貓重點推薦！淨化區打法陣頭目直接拚 4.3D 破裂石大獎。"}, {"id": "35292", "name": "晶化生長", "short": "精髓2%完美", "icon": "./icons/atlas/EssenceNode1.webp", "x": 169.1, "y": -3098.8, "isStart": false, "isMulti": false, "isSmall": false, "stats": ["精髓怪物有2%機率掉落一個隨機完美精髓", "精髓怪物有25%機率擁有兩倍怪物群大小", "增加30%找到完美精髓的機率", "精髓怪物的召喚物會被強化"], "variants": [], "step": 72, "phase": 4, "choice": null, "tip": "2% 掉隨機完美精髓。"}, {"id": "35678", "name": "神聖祝福", "short": "★選:啟蒙神殿", "icon": "./icons/atlas/ShrinesNode.webp", "x": -393.5, "y": -1007.6, "isStart": false, "isMulti": true, "isSmall": false, "stats": ["增加100%遭遇特定神殿的機率 所選的神殿會為所有神殿膜拜者提供其加成"], "variants": ["增加15%由神殿膜拜者所掉落的物品稀有度 / 追尋神殿", "增加15%神殿膜拜者賦予的經驗值 / 啟蒙神殿", "擊中神殿膜拜者時會獲得等同於15%傷害的額外混沌傷害 / 漆黑神殿"], "step": 3, "phase": 1, "choice": "選「啟蒙神殿」（經驗值 +15% 且全膜拜者送超高經驗）", "tip": "惡魔貓激推起手支線！前期練等衝 78 級穿中配最快（滿等後可隨時免費切「追尋神殿」加掉落）。"}, {"id": "36527", "name": "領主影響", "short": "★王圖+保險箱", "icon": "./icons/atlas/BossNotableDropMoreItems.webp", "x": -654.9, "y": -3480.8, "isStart": false, "isMulti": true, "isSmall": false, "stats": ["為擁有強化地圖頭目的區域增加額外內容"], "variants": ["1個額外保險箱", "1座額外神殿", "1個額外阿茲莫里魂靈"], "step": 13, "phase": 2, "choice": "選「1 個額外保險箱」或「1 座額外神殿」", "tip": "有強化地圖頭目的圖直接白送額外機制。"}, {"id": "38378", "name": "靈觸戰利品", "short": "魂靈+50%魔偶", "icon": "./icons/atlas/AzmeriSpiritsNode.webp", "x": -322.4, "y": -5008.8, "isStart": false, "isMulti": false, "isSmall": false, "stats": ["被附身的怪物增加50%掉落魔偶和儀式通道的機率", "被附身的怪物有0.1%機率會於死亡時釋放魂靈", "+50%阿茲莫里魂靈的最小強化量"], "variants": [], "step": 59, "phase": 4, "choice": null, "tip": "被附身怪物掉落魔偶與儀式通道機率 +50%。"}, {"id": "39067", "name": "民間動亂", "short": "城市多稀有怪", "icon": "./icons/atlas/CityBiome.webp", "x": -654.9, "y": -4626.8, "isStart": false, "isMulti": false, "isSmall": false, "stats": ["增加75%城市區域的稀有怪物群擁有一名額外稀有怪物的機率", "增加6%城市區域中的怪物群大小", "城市區域有15%機率被遺棄並被不死怪物佔據"], "variants": [], "step": 23, "phase": 3, "choice": null, "tip": "城市區多額外稀有怪＋怪群大小，準備串接頂部神點。"}, {"id": "39487", "name": "未見河流", "short": "★選:靈現魂靈", "icon": "./icons/atlas/AzmeriSpiritsNode.webp", "x": -338.0, "y": -1467.8, "isStart": false, "isMulti": true, "isSmall": false, "stats": ["增加100%遭遇特定阿茲莫里魂靈的機率 不會影響遭遇聖潔魂靈的機率", "增加15%由被所選魂靈類型所附身怪物掉落的物品稀有度"], "variants": ["原始魂靈", "野性魂靈", "靈現魂靈"], "step": 56, "phase": 4, "choice": "選「靈現魂靈」", "tip": "靈現魂靈相關產物市價較高。"}, {"id": "39795", "name": "山地精通", "short": "★山地+60%碑牌", "icon": "./icons/atlas/MountainBiome.webp", "x": -989.9, "y": -4244.8, "isStart": false, "isMulti": true, "isSmall": false, "stats": ["選擇一個山地區域中的加成"], "variants": ["增加60%找到的碑牌數量", "增加60%找到的符文數量", "增加8%找到的物品稀有度"], "step": 17, "phase": 2, "choice": "必選「增加 60% 找到的碑牌數量」", "tip": "⭐⭐ 新手脫貧提款機！點出這顆後，在地圖上專走「山地」配 3 輻照碑牌，深淵碑牌 1 顆就能賣 ~16C！"}, {"id": "40290", "name": "共生保險箱", "short": "箱15%開兩次", "icon": "./icons/atlas/StrongboxNotable1.webp", "x": -989.9, "y": -3098.8, "isStart": false, "isMulti": false, "isSmall": false, "stats": ["阿茲莫里魂靈可能會尋找並附身保險箱", "保險箱擁有15%機率可以被開啟兩次", "保險箱可能會骰出現有前綴的進階版本", "保險箱無法為基礎保險箱"], "variants": [], "step": 53, "phase": 4, "choice": null, "tip": "保險箱 15% 可開兩次、不再出現白板基礎保險箱。"}, {"id": "41094", "name": "好奇魂靈", "short": "神殿多怪+雙效", "icon": "./icons/atlas/ShrinesNode.webp", "x": -654.9, "y": -3098.8, "isStart": false, "isMulti": false, "isSmall": false, "stats": ["神殿有10%機率顯化一個阿茲莫里魂靈，且其效果會於魂靈附身一名怪物時重新施加", "神殿會受到額外1群怪物膜拜", "神殿有25%機率擁有一個額外效果"], "variants": [], "step": 11, "phase": 2, "choice": null, "tip": "走左線神殿往上爬，多 1 群膜拜怪＋25% 雙神殿效果。"}, {"id": "43159", "name": "散落的聖物", "short": "神殿機率+300%", "icon": "./icons/atlas/ShrinesNode.webp", "x": -571.2, "y": -798.3, "isStart": false, "isMulti": false, "isSmall": false, "stats": ["增加300%神殿機率", "增加15%由神殿膜拜者所掉落的物品稀有度"], "variants": [], "step": 1, "phase": 1, "choice": null, "tip": "起點往【左二】點出神殿：神殿機率 +300%，刷圖撿 Buff 又快又安全。"}, {"id": "45387", "name": "敗滅晶格", "short": "★精髓25%複製", "icon": "./icons/atlas/EssenceNode1.webp", "x": 154.7, "y": -5179.2, "isStart": false, "isMulti": true, "isSmall": false, "stats": ["選擇一個汙染精髓怪物時的加成"], "variants": ["汙染精髓時無法立即釋放怪物，且總是會變動其精髓", "從被汙染精髓中釋放的怪物有25%機率被複製", "汙染精髓時會額外汙染一次", "汙染精髓時若會釋放稀有怪物，則其會立即被擊殺"], "step": 75, "phase": 4, "choice": "選「25% 複製」或「額外汙染一次」", "tip": "精髓收尾點。"}, {"id": "45795", "name": "隨風而行", "short": "★魂靈不消失", "icon": "./icons/atlas/AzmeriSpiritsNode.webp", "x": -164.8, "y": -3343.8, "isStart": false, "isMulti": true, "isSmall": false, "stats": ["選擇更快或更穩定的阿茲莫里魂靈"], "variants": ["增加50%阿茲莫里魂靈的移動速度", "阿茲莫里魂靈不再於周遭沒有玩家時消失"], "step": 58, "phase": 4, "choice": "選「魂靈不再於周遭無玩家時消失」", "tip": "防止魂靈跑掉浪費。"}, {"id": "45829", "name": "先行者的歷史", "short": "★5王城塞巔峰", "icon": "./icons/atlas/CityBiome.webp", "x": 2.1, "y": -4626.8, "isStart": false, "isMulti": true, "isSmall": false, "stats": ["為你的城市區域選擇一個先行者能量加成"], "variants": ["可以使用額外一枚碑牌 / 減少25%碑牌的固定詞綴效果", "擊敗5名強大地圖頭目時會使城塞頭目達到巔峰之力", "每完成兩張地圖，便會在堡壘內凝聚一枚先行者之力碎片 / 擊敗堡壘首領時，每凝聚一枚先行者之力碎片，便會為周圍一個非城市區域新增一項聯盟或額外內容詞綴"], "step": 25, "phase": 3, "choice": "選「擊敗 5 名強大地圖頭目使城塞頭目達巔峰之力」", "tip": "城塞王多噴 2–3D 危機碎片！（後期打超級肥城市圖時再改選「額外 1 枚碑牌」）。"}, {"id": "46509", "name": "億萬年的惡化", "short": "複製1稀有+門票", "icon": "./icons/atlas/RareMonstersnode.webp", "x": 2.1, "y": -1564.6, "isStart": false, "isMulti": false, "isSmall": false, "stats": ["複製每個區域中的1名稀有怪物", "增加10%地圖頭目掉落的換界石數量", "碑牌同時會增加10%其賦予機制中怪物 掉落的物品稀有度", "增加75%稀有怪物"], "variants": [], "step": 41, "phase": 4, "choice": null, "tip": "⭐ 億萬年的惡化（可提前在 Phase 2 順路補）：每區複製 1 隻稀有怪＋頭目換界石 +10%＋稀有怪 +75%！"}, {"id": "47296", "name": "魔幻之光", "short": "魂靈附王+聖潔", "icon": "./icons/atlas/AzmeriSpiritsNode.webp", "x": -164.8, "y": -1294.6, "isStart": false, "isMulti": false, "isSmall": false, "stats": ["阿茲莫里魂靈可以附身地圖頭目", "阿茲莫里魂靈可以為聖潔魂靈", "增加20%被附身怪物掉落物品的稀有度"], "variants": [], "step": 55, "phase": 4, "choice": null, "tip": "魂靈可附身頭目並變聖潔魂靈。"}, {"id": "47355", "name": "充能符文", "short": "法陣+1詞/雙王", "icon": "./icons/atlas/StoneCircles.webp", "x": 571.1, "y": -1180.8, "isStart": false, "isMulti": false, "isSmall": false, "stats": ["召喚法陣頭目有25%機率擁有一條額外的怪物詞綴", "召喚法陣有10%機率召喚一個額外頭目"], "variants": [], "step": 44, "phase": 4, "choice": null, "tip": "召喚法陣頭目 25% 多 1 條詞綴、10% 召雙頭目（連動破裂石！）。"}, {"id": "47897", "name": "維里迪的犧牲", "short": "魂靈強化+50%", "icon": "./icons/atlas/AzmeriSpiritsNode.webp", "x": -164.8, "y": -3098.8, "isStart": false, "isMulti": false, "isSmall": false, "stats": ["增加50%阿茲莫里魂靈的影響範圍", "增加50%阿茲莫里魂靈的最大強化量", "增加25%擊敗魂靈掌控怪物時阿茲莫里魂靈的強化量", "增加50%擊敗魂靈掌控的魔法怪物時阿茲莫里魂靈的強化量"], "variants": [], "step": 57, "phase": 4, "choice": null, "tip": "擴大魂靈影響範圍與最大強化量。"}, {"id": "49430", "name": "沼澤精通", "short": "★崇高15%變混沌", "icon": "./icons/atlas/SwampBiome.webp", "x": 659.1, "y": -4244.8, "isStart": false, "isMulti": true, "isSmall": false, "stats": ["選擇一個沼澤區域中的加成"], "variants": ["混沌石有30%機率改為掉落崇高石", "崇高石有15%機率改為掉落混沌石", "增加8%怪物群大小"], "step": 21, "phase": 2, "choice": "必選「崇高石有 15% 機率改為掉落混沌石」", "tip": "⭐ 1.0 經濟下 1C ≈ 16.4 Ex，把掉地上的崇高變混沌超賺！"}, {"id": "50672", "name": "宿敵的寶藏", "short": "保險箱詞+掉量", "icon": "./icons/atlas/StrongboxNotable1.webp", "x": -992.4, "y": -5008.8, "isStart": false, "isMulti": false, "isSmall": false, "stats": ["+1稀有保險箱上的最大怪物後綴和總詞綴數量", "保險箱有20%機率為嚴密保險箱", "保險箱增加25%被稀有怪物群看守的機率", "保險箱每有一條詞綴，即增加2%物品數量"], "variants": [], "step": 34, "phase": 3, "choice": null, "tip": "強化保險箱：20% 嚴密保險箱、每詞綴 +2% 物品數量。"}, {"id": "52081", "name": "療癒大地", "short": "淨化怪掉破裂石", "icon": "./icons/atlas/ModifierTier.webp", "x": -654.9, "y": -3862.8, "isStart": false, "isMulti": false, "isSmall": false, "stats": ["已淨化區域中含有額外8群已淨化怪物", "已淨化的怪物有機率掉落破裂石"], "variants": [], "step": 14, "phase": 2, "choice": null, "tip": "⭐ 淨化區多 8 群淨化怪，且淨化怪有機率直接掉「破裂石（~4.3D）」！"}, {"id": "52474", "name": "人群演變", "short": "★選:魔怪+1詞", "icon": "./icons/atlas/ItemQuantityandRarity.webp", "x": -659.9, "y": -2716.8, "isStart": false, "isMulti": true, "isSmall": false, "stats": ["選擇一個魔法怪群加成"], "variants": ["魔法怪物群有25%機率會擁有一條額外詞綴", "增加30%魔法怪物群大小"], "step": 7, "phase": 1, "choice": "選「魔法怪群 25% 機率額外 1 條詞綴」", "tip": "吃滿前面「億萬年的汙染」每詞綴 +5% 稀有度；想怪多好刷也可隨時切「+30% 怪群大小」。"}, {"id": "52475", "name": "沉默秘辛", "short": "沉默秘辛", "icon": "./icons/atlas/LightningDamagenode.webp", "x": 316.9, "y": -2951.0, "isStart": false, "isMulti": false, "isSmall": true, "stats": ["沉默洞穴傳奇地圖中的精髓怪物有20%滿溢 機率含有一個額外精髓"], "variants": [], "step": 0, "phase": 0, "choice": null, "tip": "專屬傳奇地圖小點（4 顆可選，最後有餘點再點）。"}, {"id": "53033", "name": "多維格點", "short": "精髓多稀有怪", "icon": "./icons/atlas/EssenceNode1.webp", "x": 169.1, "y": -1294.6, "isStart": false, "isMulti": false, "isSmall": false, "stats": ["增加50%精髓怪物群含有額外稀有怪物的機率", "增加40%稀有精髓怪物的怪物詞綴機率", "崇高石可以用於為精髓怪物增加額外精髓，最多1個"], "variants": [], "step": 70, "phase": 4, "choice": null, "tip": "精髓怪多稀有怪與詞綴。"}, {"id": "53343", "name": "不規則石塊", "short": "法陣5%致命王", "icon": "./icons/atlas/StoneCircles.webp", "x": 659.1, "y": -3098.8, "isStart": false, "isMulti": false, "isSmall": false, "stats": ["召喚法陣有10%機率被精髓包覆，為頭目增加數個精髓", "總督碑牌同時會增加20%召喚法陣頭目的效用", "非城市區域中的召喚法陣頭目有5%機率改為 召喚一名隨機致命地圖頭目"], "variants": [], "step": 48, "phase": 4, "choice": null, "tip": "非城市召喚法陣 5% 變致命地圖頭目，總督碑牌同步強化法陣頭目。"}, {"id": "53605", "name": "沙漠嫻熟", "short": "沙漠稀有2倍效", "icon": "./icons/atlas/DesertBiome.webp", "x": 155.2, "y": -1952.7, "isStart": false, "isMulti": false, "isSmall": false, "stats": ["增加100%沙漠區域的精髓機率", "增加30%沙漠區域中的精髓為完美精髓的機率", "增加20%沙漠區域內的怪物堅韌", "沙漠區域內的稀有怪物會擁有兩倍的效用"], "variants": [], "step": 42, "phase": 4, "choice": null, "tip": "沙漠嫻熟：沙漠區稀有怪直接「雙倍效用」！（很肥，中後期必補）。"}, {"id": "5401", "name": "森林精通", "short": "★森林+18%稀有", "icon": "./icons/atlas/ForestBiome.webp", "x": 994.1, "y": -4244.8, "isStart": false, "isMulti": true, "isSmall": false, "stats": ["選擇一個森林區域中的加成"], "variants": ["增加60%找到的未切割寶石", "增加60%找到族裔輔助的機率", "增加18%稀有怪物"], "step": 37, "phase": 3, "choice": "選「增加 18% 稀有怪物」（或「+60% 族裔輔助機率」）", "tip": "森林地形額外收益。"}, {"id": "54111", "name": "沙漠精通", "short": "★沙漠+10%效用", "icon": "./icons/atlas/DesertBiome.webp", "x": 324.1, "y": -4244.8, "isStart": false, "isMulti": true, "isSmall": false, "stats": ["選擇一個沙漠區域中的加成"], "variants": ["富豪石有20%機率改為掉落點金石", "點金石有20%機率改為掉落富豪石", "增加10%怪物效用"], "step": 22, "phase": 2, "choice": "選「增加 10% 怪物效用」", "tip": "沙漠地形加效用，之後配合法里登城市轉沙漠吃滿。"}, {"id": "54245", "name": "艾茲麥的歷史", "short": "★選:轉沼澤混", "icon": "./icons/atlas/CityBiome.webp", "x": -181.4, "y": -4810.4, "isStart": false, "isMulti": true, "isSmall": false, "stats": ["艾茲麥城市同時被視為另一個生物群系"], "variants": ["草原", "沼澤"], "step": 27, "phase": 3, "choice": "必選「沼澤」", "tip": "讓艾茲麥城市同步享受「崇高石 15% 改掉混沌石」！"}, {"id": "54341", "name": "石上之血", "short": "★選:法陣強王", "icon": "./icons/atlas/StoneCircles.webp", "x": 399.4, "y": -1009.0, "isStart": false, "isMulti": true, "isSmall": false, "stats": ["召喚法陣會召喚怪群或一名更強大的頭目"], "variants": ["召喚法陣的頭目很強大", "召喚法陣的符文會由2群隨機怪物看守"], "step": 45, "phase": 4, "choice": "選「召喚法陣的頭目很強大」", "tip": "頭目升級為強化頭目，掉落跟換界石都更多。"}, {"id": "55675", "name": "所選之道", "short": "★法陣機率+300%", "icon": "./icons/atlas/StreamOfConsciousnessKeystone.webp", "x": 2.1, "y": -3632.6, "isStart": false, "isMulti": true, "isSmall": false, "stats": ["增加300%特定內容種類的機率"], "variants": ["保險箱", "神殿", "阿茲莫里魂靈", "盜賊流亡者", "精髓", "召喚法陣"], "step": 39, "phase": 3, "choice": "選「召喚法陣」或「保險箱」", "tip": "所選內容出現機率直接 +300%。"}, {"id": "55797", "name": "碎裂提問", "short": "碎裂提問", "icon": "./icons/atlas/LightningDamagenode.webp", "x": -242.9, "y": -2716.8, "isStart": false, "isMulti": false, "isSmall": true, "stats": ["破裂迷湖地圖內的稀有怪物有1%機率掉落額外破碎幻鏡飾品物品"], "variants": [], "step": 0, "phase": 0, "choice": null, "tip": "專屬傳奇地圖小點（4 顆可選，最後有餘點再點）。"}, {"id": "56321", "name": "季節賜福", "short": "神殿效/時+50%", "icon": "./icons/atlas/ShrinesNode.webp", "x": -566.8, "y": -1181.0, "isStart": false, "isMulti": false, "isSmall": false, "stats": ["增加50%神殿賦予的增益持續時間", "增加50%神殿賦予的增益效果", "神殿的膜拜者有33%機率為魔法"], "variants": [], "step": 2, "phase": 1, "choice": null, "tip": "神殿效果＋持續時間都 +50%，前期清圖手感大升級。"}, {"id": "56668", "name": "聖母之力", "short": "碑牌互強+5%", "icon": "./icons/atlas/RareMonstersnode.webp", "x": -657.9, "y": -5390.8, "isStart": false, "isMulti": false, "isSmall": false, "stats": ["增加15%地圖頭目掉落物品數量", "增加12%找到的物品稀有度", "地圖區域每被一個碑牌影響，即增加5%碑牌的固定詞綴效果"], "variants": [], "step": 32, "phase": 3, "choice": null, "tip": "⭐⭐ 頂部三大神點之一：頭目物品數量 +15%、每個碑牌再 +5% 碑牌固定詞綴效果。"}, {"id": "58273", "name": "卓越之境", "short": "★解鎖點金碑牌", "icon": "./icons/atlas/GemlingSkillsAdditionalSupport.webp", "x": 2.1, "y": -3862.8, "isStart": false, "isMulti": false, "isSmall": false, "stats": ["你的碑牌可以被升級成稀有等級並+1最大詞綴數量", "可以找到卓越武器和護甲", "增加15%地圖頭目掉落的換界石數量"], "variants": [], "step": 16, "phase": 2, "choice": null, "tip": "⭐⭐ 質變核心！解鎖「碑牌升級稀有＋1詞綴（點金碑牌）」、開放掉卓越裝、頭目換界石 +15%。"}, {"id": "58856", "name": "吟遊匠人", "short": "稀有箱前後+1", "icon": "./icons/atlas/StrongboxNotable1.webp", "x": -808.3, "y": -1069.4, "isStart": false, "isMulti": false, "isSmall": false, "stats": ["+1稀有保險箱上的最大怪物前綴和總詞綴數量", "+1稀有保險箱上的最大怪物後綴和總詞綴數量", "秘術、製圖師、工匠和研究者的保險箱可以骰出使含有物品隨機改變物品種類的額外前綴", "保險箱增加50%被魔法怪物群看守的機率"], "variants": [], "step": 51, "phase": 4, "choice": null, "tip": "稀有保險箱前/後綴各 +1。"}, {"id": "59620", "name": "適應性生物學", "short": "稀有+1詞+10%碑", "icon": "./icons/atlas/RareMonstersnotable.webp", "x": -490.9, "y": -2328.6, "isStart": false, "isMulti": false, "isSmall": false, "stats": ["增加10%地圖頭目掉落的換界石數量", "+1稀有怪物的最大怪物詞綴 每一怪物詞綴會賦予增加至少100%掉落物品的稀有度", "增加65%稀有怪物的怪物詞綴機率", "增加10%找到的碑牌數量"], "variants": [], "step": 6, "phase": 1, "choice": null, "tip": "⭐ 必點！頭目換界石再 +10%、稀有怪多 1 條詞綴（掉寶翻倍）、碑牌數量 +10%。"}, {"id": "62587", "name": "腐化之心", "short": "★腐化滿詞箱", "icon": "./icons/atlas/Blood2.webp", "x": 993.1, "y": -3862.8, "isStart": false, "isMulti": true, "isSmall": false, "stats": ["在腐化區域中為特定內容類型選擇一項加成"], "variants": ["增加100%盜賊流亡者機率 / 盜賊流亡者會被汙染", "增加100%精髓機率 / 腐化區域內的精髓怪物會擁有一個額外精髓", "增加100%保險箱機率 / 保險箱會為稀有、已汙染、且擁有最大詞綴數量 / 保險箱每有一條詞綴，即增加2%物品數量"], "step": 61, "phase": 4, "choice": "選「保險箱（必為稀有已汙染滿詞綴）」", "tip": "腐化區開箱超肥。"}, {"id": "62781", "name": "草原嫻熟", "short": "草原+6%怪群", "icon": "./icons/atlas/GrassBiome.webp", "x": -150.9, "y": -1952.7, "isStart": false, "isMulti": false, "isSmall": false, "stats": ["增加100%草原區域的阿茲莫里魂靈機率", "增加6%草原區域中的怪物群大小", "增加20%草原區域中阿茲莫里魂靈為聖潔魂靈的機率", "草原區域中的召喚法陣有10%機率同時召喚一個阿茲莫里魂靈"], "variants": [], "step": 40, "phase": 4, "choice": null, "tip": "從適應性生物學往下接通「草原嫻熟」，準備拿中路神點「億萬年的惡化」。"}, {"id": "63810", "name": "精髓探測", "short": "★選:高價精髓", "icon": "./icons/atlas/EssenceNode1.webp", "x": 342.3, "y": -1467.8, "isStart": false, "isMulti": true, "isSmall": false, "stats": ["增加150%找到特定精髓類型的機率"], "variants": ["高階肉體精髓和完美肉體精髓", "高階心智精髓和完美心智精髓", "高階強化精髓和完美強化精髓", "高階磨礪精髓和完美磨礪精髓", "高階/完美烈焰精髓和高階/完美隔絕精髓", "高階/完美寒冰精髓和高階/完美解凍精髓", "高階/完美電能精髓和高階/完美接地精髓", "高階毀滅精髓和完美毀滅精髓"], "step": 71, "phase": 4, "choice": "依市價選「生命／速度／混沌」", "tip": "隨時可切。"}, {"id": "64253", "name": "傳說之戰", "short": "★流亡者掉飾品", "icon": "./icons/atlas/AnarchyNotable3.webp", "x": 993.1, "y": -3343.8, "isStart": false, "isMulti": true, "isSmall": false, "stats": ["增加200%盜賊流亡者使用特定傳奇的機率"], "variants": ["武器", "護甲", "飾品"], "step": 67, "phase": 4, "choice": "必選「飾品」", "tip": "有機會拚出高價傳奇魔符／飾品。"}, {"id": "64675", "name": "瓦爾的歷史", "short": "★選:水域/森林", "icon": "./icons/atlas/CityBiome.webp", "x": 185.5, "y": -4810.1, "isStart": false, "isMulti": true, "isSmall": false, "stats": ["瓦爾城市同時被視為另一個生物群系"], "variants": ["森林", "水域"], "step": 28, "phase": 3, "choice": "選「水域」（多通貨箱）或「森林」（多稀有怪）", "tip": "讓瓦爾城市享雙生態加成。"}, {"id": "64838", "name": "死敵崛起", "short": "★選:稀有+25%效", "icon": "./icons/atlas/RareMonstersnode.webp", "x": 2.1, "y": -2716.8, "isStart": false, "isMulti": true, "isSmall": false, "stats": ["選擇一個稀有怪物加成"], "variants": ["你地圖內的稀有怪物增加25%效用", "增加50%稀有怪物的怪物詞綴機率", "增加75%你地圖內的稀有怪物群擁有一名額外稀有怪物的機率", "增加15%稀有怪物掉落的物品稀有度"], "step": 8, "phase": 1, "choice": "選「稀有怪物 +25% 效用」（剛進異界覺得怪太硬可先切「+15% 掉落稀有度」）", "tip": "多選分支可隨時免費換！效用越高掉落越肥，穿受祈聖君後切回 +25% 效用。"}, {"id": "717", "name": "草原精通", "short": "★草原+20%效用", "icon": "./icons/atlas/GrassBiome.webp", "x": -319.9, "y": -4244.8, "isStart": false, "isMulti": true, "isSmall": false, "stats": ["選擇一個草原區域中的加成"], "variants": ["基礎通貨有12%機率升級為高階通貨", "高階通貨有6%機率升級為完美通貨", "增加20%怪物效用"], "step": 19, "phase": 2, "choice": "選「增加 20% 怪物效用」", "tip": "草原地形免費多 20% 效用。"}, {"id": "8064", "name": "衣著華麗", "short": "流亡者+20%傳奇", "icon": "./icons/atlas/AnarchyNotable3.webp", "x": 812.5, "y": -1069.4, "isStart": false, "isMulti": false, "isSmall": false, "stats": ["增加15%盜賊流亡者掉落的物品稀有度", "盜賊流亡者的物品擁有最大插槽數量", "增加20%盜賊流亡者裝備傳奇物品的機率"], "variants": [], "step": 63, "phase": 4, "choice": null, "tip": "流亡者裝備最大插槽、傳奇機率 +20%。"}, {"id": "8652", "name": "匠人準則", "short": "★箱不加前綴", "icon": "./icons/atlas/StrongboxNotable1.webp", "x": -979.7, "y": -898.0, "isStart": false, "isMulti": true, "isSmall": false, "stats": ["允許鐵匠的、護甲師的、和基礎保險箱可骰出使掉落物品需求特定能力值的前綴", "增加20%鐵匠、護甲匠、和基礎保險箱中內含物品的品質"], "variants": ["力量", "敏捷", "智慧", "沒有額外前綴詞綴"], "step": 52, "phase": 4, "choice": "選「沒有額外前綴詞綴」", "tip": "惡魔貓實測防汙染好前綴，單純拿 +20% 品質。"}, {"id": "9153", "name": "珍貴貯藏箱", "short": "保險箱+300%", "icon": "./icons/atlas/StrongboxNotable1.webp", "x": -815.0, "y": -686.3, "isStart": false, "isMulti": false, "isSmall": false, "stats": ["增加300%保險箱機率", "保險箱會被額外1個怪物群看守"], "variants": [], "step": 50, "phase": 4, "choice": null, "tip": "保險箱機率 +300%。"}, {"id": "9447", "name": "德爾溫的追蹤", "short": "魂靈+300%", "icon": "./icons/atlas/AzmeriSpiritsNode.webp", "x": -166.5, "y": -930.6, "isStart": false, "isMulti": false, "isSmall": false, "stats": ["增加300%阿茲莫里魂靈機率", "增加10%魂靈掌控怪物掉落物品的稀有度"], "variants": [], "step": 54, "phase": 4, "choice": null, "tip": "阿茲莫里魂靈機率 +300%。"}, {"id": "9735", "name": "沼澤嫻熟", "short": "沼澤稀有15%王", "icon": "./icons/atlas/SwampBiome.webp", "x": 490.2, "y": -1952.7, "isStart": false, "isMulti": false, "isSmall": false, "stats": ["增加100%沼澤區域的召喚法陣機率", "沼澤區域中的稀有怪物有15%機率會被一名隨機地圖頭目取代", "每擁有一條怪物詞綴，即增加5%沼澤區域中傳奇怪物掉落的物品稀有度", "增加12%沼澤區域中傳奇怪物掉落的物品稀有度"], "variants": [], "step": 47, "phase": 4, "choice": null, "tip": "沼澤嫻熟：召喚法陣 +100%、稀有怪 15% 變隨機地圖頭目。"}], "edges": [["33910", "39067"], ["46509", "53605"], ["46509", "62781"], ["46509", "47296"], ["46509", "53033"], ["35272", "52081"], ["17096", "59620"], ["17096", "23851"], ["35292", "64838"], ["35292", "52475"], ["32649", "35292"], ["26988", "35292"], ["20254", "28472"], ["20254", "29194"], ["26077", "47355"], ["25703", "26077"], ["28472", "45829"], ["30270", "45829"], ["39067", "45829"], ["45829", "54245"], ["45829", "64675"], ["1242", "8064"], ["1963", "8064"], ["1621", "8064"], ["47897", "64838"], ["36527", "47897"], ["45795", "47897"], ["14472", "41094"], ["35678", "56321"], ["43159", "56321"], ["23851", "56321"], ["13897", "5401"], ["28472", "5401"], ["36527", "40290"], ["40290", "52474"], ["1621", "47355"], ["47355", "54341"], ["23554", "56668"], ["23554", "29194"], ["20023", "56668"], ["20023", "39067"], ["32649", "55675"], ["36527", "55675"], ["1621", "9735"], ["14747", "1621"], ["17073", "45387"], ["17073", "28472"], ["17073", "29194"], ["13897", "62587"], ["13897", "54111"], ["13897", "58273"], ["13897", "32649"], ["13897", "49430"], ["58856", "9153"], ["25703", "9153"], ["21512", "9735"], ["41094", "52474"], ["52474", "59620"], ["22380", "52474"], ["32649", "53343"], ["16758", "53343"], ["55797", "64838"], ["25768", "32649"], ["25768", "64253"], ["16758", "25768"], ["25703", "43159"], ["53033", "63810"], ["16895", "59620"], ["16895", "23851"], ["26531", "38378"], ["38378", "56668"], ["38378", "39067"], ["16378", "29194"], ["36527", "52081"], ["36527", "41094"], ["16378", "28472"], ["52081", "717"], ["39067", "717"], ["25703", "9447"], ["1963", "25703"], ["10745", "25703"], ["28472", "54111"], ["28472", "33009"], ["28472", "49430"], ["39487", "47296"], ["47296", "9447"], ["59620", "64838"], ["21512", "64838"], ["2427", "52081"], ["52081", "58273"], ["39795", "52081"], ["16758", "1948"], ["16758", "21512"], ["59620", "62781"], ["50672", "56668"], ["39067", "50672"], ["14747", "21512"], ["58856", "8652"], ["23851", "58856"], ["21512", "53605"], ["2427", "39067"], ["39067", "39795"], ["10745", "53033"]], "bounds": {"minX": -1242.4, "maxX": 1244.1, "minY": -5710.3, "maxY": -237.3}};
 const REGEX_TABLETS = [["深淵碑牌（白板 ~15–16C，最貴！）", "效用|變動詞|奇額|外盜|無盡深淵|褻瀆通貨|已關閉|深淵詞|道深淵|額外稀有怪", "含「通往無盡深淵」單條天價；前期白板可直接賣，中後期照正則挑來洗。", "./icons/tablet_abyss.webp"], ["祭祀碑牌（洗重骰次數翻倍賣）", "額外變動|傳奇怪物|額外重骰|預兆", "用便宜 C 洗出「額外重骰 2–3 次」＋效用能賣十幾 D！", "./icons/tablet_ritual.webp"], ["裂痕碑牌（金幣車＋催化劑）", "效用|變動詞|奇額|外盜|穩定|胎贈|之血|金幣", "配效用／金幣／穩定出高詞非常值錢。", "./icons/tablet_breach.webp"], ["探險碑牌（核平區養遺物神級）", "\"效用|變動詞|奇額|外盜|個維|日誌|符文詞|符文怪物會\"", "帶「額外維里西姆遺物＋效用＋額外變動詞」頂配炒到 60D+！", "./icons/tablet_expedition.webp"], ["輻照（照耀）碑牌（0門檻塞圖用）", "效用|變動詞|奇額|外盜", "前期直接塞 3 顆進地圖裝置強制生 2–3 個機制狂掉碑牌。", "./icons/tablet_irradiated.webp"], ["總督碑牌（頭目加成）", "效用|變動詞|奇額|外盜|物品數量", "打聖母殿／聖祖殿／強化頭目必搭。", "./icons/tablet_boss.webp"], ["譫妄碑牌", "效用|變動詞|奇額|生成傳奇|破碎|斷片|召喚|程度", "中後期鋪譫妄用。", "./icons/tablet_delirium.webp"], ["神廟碑牌", "水晶|機率|效用|變動詞|奇額|外盜", "走北方瓦爾神廟時篩選。", "./icons/tablet_temple.webp"]];
 const REGEX_MAPS = [["挑高換界石掉落 ≥120%（招募前哨／雙王必挑）", "換界石掉落.*(1[2-9][0-9])", "打國戰招募前哨必挑 ≥130%＋放滿 3 碑牌才招滿 1,000 兵！", "./icons/waystone.webp"], ["挑高物品稀有度 ≥40%", "物品稀有度.*([4-9][0-9]|[1-9][0-9]{2})", "把 4 改成 3 就能放寬到 ≥30%。", "./icons/waystone.webp"], ["挑高怪物效能 ≥30%", "怪物效能.*([3-9][0-9]|[1-9][0-9]{2})", "怪物效用越高越肥但也越硬，機體成形再挑高。", "./icons/waystone.webp"], ["挑指定階級地圖（例如 T14）", "\"階級 14\"", "把 14 改成 15 或 16 即可抓 T15／T16。", "./icons/waystone.webp"]];
 const TRADE2_BASE = "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/";
@@ -1350,7 +1390,7 @@ function renderDetail(id) {
     ? `<span class="tag p${n.phase}">第 ${n.step} 步 • ${PHASE_LABELS[n.phase]}</span>`
     : `<span class="tag">${n.isStart ? "輿圖起點（免點數）" : "傳奇地圖可選小點"}</span>`;
   const toggleBtn = n.step
-    ? `<button class="btn-sm ${done ? "active" : ""}" style="margin-top:10px;width:100%;padding:9px;font-size:13.5px;" onclick="toggleAtlasNode('${n.id}')">${done ? "✅ 已點完（點此取消）" : "☐ 標記這一點已點完"}</button>`
+    ? `<button class="btn-sm ${done ? "active" : ""}" style="margin-top:10px;width:100%;padding:10px;font-size:0.92rem;" onclick="toggleAtlasNode('${n.id}')">${done ? "✅ 已點完（點此取消）" : "☐ 標記這一點已點完"}</button>`
     : "";
 
   el.innerHTML = `
@@ -1420,7 +1460,7 @@ function renderChecklist() {
         <span class="step-num" style="background:${bg}">${n.step}</span>
         ${n.icon ? `<img class="atlas-ic-round" src="${n.icon}" alt="">` : ""}
         <div class="step-body">
-          <div class="step-name">${n.short || n.name} <span class="muted" style="font-weight:600;font-size:12px;">(${n.name})</span> ${n.isMulti ? '<span class="tag" style="font-size:11px;padding:1px 6px;margin-left:4px;color:#6ee7b7;">多選可換</span>' : ''}</div>
+          <div class="step-name">${n.short || n.name} <span class="muted" style="font-weight:600;font-size:0.84rem;">(${n.name})</span> ${n.isMulti ? '<span class="tag" style="font-size:0.78rem;padding:2px 7px;margin-left:4px;color:#6ee7b7;">多選可換</span>' : ''}</div>
           ${n.choice ? `<div class="step-choice">★ ${n.choice}</div>` : ""}
           <div class="step-tip">${n.tip}</div>
         </div>
@@ -1517,6 +1557,15 @@ if (paramView) {
     }
   }
 }
+
+const FS_KEY = "poe2_guide_fs_v1";
+function setFontScale(sz) {
+  const valid = ["md", "lg", "xl"].includes(sz) ? sz : "lg";
+  document.documentElement.setAttribute("data-fs", valid);
+  document.querySelectorAll(".fs-btn").forEach(b => b.classList.toggle("active", b.dataset.fs === valid));
+  try { localStorage.setItem(FS_KEY, valid); } catch {}
+}
+try { setFontScale(localStorage.getItem(FS_KEY) || "lg"); } catch { setFontScale("lg"); }
 
 // Init
 renderHierarchySelectors();
