@@ -1,1 +1,8 @@
-src/
+# Keep personal local diagnostic & deploy scripts private
+src/sync_pob.py
+src/publish_pages.py
+src/push_daily_report.py
+src/__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
