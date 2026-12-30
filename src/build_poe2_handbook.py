@@ -37,7 +37,12 @@ def clean_poe_text(s):
     s = re.sub(r"<[^>]+>", "", s)
     s = re.sub(r"\[[^\|\]]+\|([^\]]+)\]", r"\1", s)
     s = re.sub(r"\[([^\]]+)\]", r"\1", s)
+    s = s.replace("Fracturing Orb", "破裂石")
     return re.sub(r"\s+", " ", s).strip()
+
+
+def is_internal_stat_line(s):
+    return bool(re.fullmatch(r"[a-z0-9_ +%\-\.]+", s.strip()))
 
 
 adj = {}
@@ -96,7 +101,7 @@ PLAN = [
     # Phase 3: 衝頂部三神力（聖母／聖祖／神性之力）＋ 城市雙生態 ＋ 召喚法陣出城塞王 (23~39點)
     ("39067", 3, None, "城市區多額外稀有怪＋怪群大小，準備串接頂部神點。"),
     ("28472", 3, None, "城市區 20% 被入侵，有機會出城塞頭目＋30% 卓越物品。"),
-    ("45829", 3, "選「擊敗 5 名強大地圖頭目使城塞頭目達巔峰之力」", "城塞王多噴 2–3D 危機碎片！（後期打超級肥城市圖時再改選「額外 1 枚碑牌」）。"),
+    ("45829", 3, "選「擊敗5名強大地圖頭目時會使城塞頭目達到巔峰之力」（推一般圖可切 3）", "打城塞王前切【選 2】讓城塞頭目達巔峰多掉 2–3D 危機碎片；平常推一般圖／刷堡壘可隨時免費切【選 3】幫周圍地圖撒聯盟詞綴；⚠️ 別選 1（會扣 25% 碑牌固定詞綴效果，通常較虧）。"),
     ("30270", 3, "選「沙漠」（加效用）或農碑牌期間選「山地」（+60% 碑牌）", "讓法里登城市同時吃到沙漠／山地精通的雙重加成。"),
     ("54245", 3, "必選「沼澤」", "讓艾茲麥城市同步享受「崇高石 15% 改掉混沌石」！"),
     ("64675", 3, "選「水域」（多通貨箱）或「森林」（多稀有怪）", "讓瓦爾城市享雙生態加成。"),
@@ -165,82 +170,82 @@ SHORT_EFFECT = {
     # Phase 1 (1-10)
     "43159": "神殿機率+300%",
     "56321": "神殿效/時+50%",
-    "35678": "★選:啟蒙神殿",
+    "35678": "啟蒙神殿(+15%經驗)",
     "23851": "輻照碑+換界石",
     "17096": "山地+20%掉量",
     "59620": "稀有+1詞+10%碑",
-    "52474": "★選:魔怪+1詞",
-    "64838": "★選:稀有+25%效",
+    "52474": "魔法怪25%+1詞",
+    "64838": "稀有怪+25%效用",
     "21512": "稀有+1詞+10%碑",
-    "16758": "★選:全怪+25%效",
+    "16758": "全怪+25%效用",
     # Phase 2 (11-22)
     "41094": "神殿多怪+雙效",
-    "14472": "★見王重施神殿",
-    "36527": "★王圖+保險箱",
+    "14472": "進王房重施神殿",
+    "36527": "王圖+額外保險箱",
     "52081": "淨化怪掉破裂石",
-    "35272": "★法陣5%破裂石",
-    "58273": "★解鎖點金碑牌",
-    "39795": "★山地+60%碑牌",
-    "2427":  "★水域+20%通貨",
-    "717":   "★草原+20%效用",
+    "35272": "法陣5%掉破裂石",
+    "58273": "解鎖點金碑牌",
+    "39795": "山地+60%碑牌量",
+    "2427":  "水域寶箱+20%通貨",
+    "717":   "草原+20%怪效用",
     "13897": "腐化稀有+詞綴",
-    "49430": "★崇高15%變混沌",
-    "54111": "★沙漠+10%效用",
+    "49430": "崇高15%變混沌",
+    "54111": "沙漠+10%怪效用",
     # Phase 3 (23-39)
     "39067": "城市多稀有怪",
-    "28472": "城市入侵出王",
-    "45829": "★5王城塞巔峰",
-    "30270": "★選:沙漠/山地",
-    "54245": "★選:轉沼澤混",
-    "64675": "★選:水域/森林",
+    "28472": "城市入侵出城塞王",
+    "45829": "城塞王達巔峰(推圖切3)",
+    "30270": "城市轉山地(刷效切1)",
+    "54245": "城市轉沼澤(變混沌)",
+    "64675": "城市轉水域(或1森林)",
     "20254": "城法陣5%城塞王",
     "29194": "碑牌強化換界石",
-    "23554": "★碑+1詞/8%免耗",
+    "23554": "碑+1詞/8%不消耗",
     "56668": "碑牌互強+5%",
     "20023": "神殿必配稀有怪",
     "50672": "保險箱詞+掉量",
     "33910": "高塔+3遠古詞",
     "33009": "遠古詞50%擴散",
-    "5401":  "★森林+18%稀有",
-    "32649": "★王圖+召喚法陣",
-    "55675": "★法陣機率+300%",
+    "5401":  "森林+18%稀有怪",
+    "32649": "王圖+召喚法陣",
+    "55675": "召喚法陣+300%",
     # Phase 4 (40-75)
     "62781": "草原+6%怪群",
     "46509": "複製1稀有+門票",
     "53605": "沙漠稀有2倍效",
     "26077": "召喚法陣+300%",
     "47355": "法陣+1詞/雙王",
-    "54341": "★選:法陣強王",
+    "54341": "法陣頭目變強大",
     "1621":  "總督碑+換界石",
     "9735":  "沼澤稀有15%王",
     "53343": "法陣5%致命王",
     "16895": "水域神殿+魔詞",
     "9153":  "保險箱+300%",
     "58856": "稀有箱前後+1",
-    "8652":  "★箱不加前綴",
+    "8652":  "箱不加前綴(+20品)",
     "40290": "箱15%開兩次",
     "9447":  "魂靈+300%",
     "47296": "魂靈附王+聖潔",
-    "39487": "★選:靈現魂靈",
+    "39487": "靈現魂靈",
     "47897": "魂靈強化+50%",
-    "45795": "★魂靈不消失",
+    "45795": "魂靈不消失",
     "38378": "魂靈+50%魔偶",
-    "26531": "★聖潔魂靈+25%",
-    "62587": "★腐化滿詞箱",
+    "26531": "聖潔魂靈+25%",
+    "62587": "腐化滿詞保險箱",
     "1963":  "流亡者+300%",
     "8064":  "流亡者+20%傳奇",
-    "1242":  "★流亡者力/敏",
+    "1242":  "敏捷流亡者(或1力)",
     "14747": "森林10%獵場",
     "25768": "流亡者5%掉碑",
-    "64253": "★流亡者掉飾品",
+    "64253": "流亡者掉飾品",
     "16378": "城流亡+卓越裝",
     "10745": "精髓+300%",
     "53033": "精髓多稀有怪",
-    "63810": "★選:高價精髓",
+    "63810": "肉體/生命精髓",
     "35292": "精髓2%完美",
-    "26988": "★選:迅捷/命令",
+    "26988": "迅捷/輕快精髓",
     "17073": "瓦爾城+1精髓",
-    "45387": "★精髓25%複製",
+    "45387": "汙染精髓25%複製",
 }
 
 CHOICE_NUM = {
@@ -287,9 +292,12 @@ for nid in sorted(core_ids):
     for ve in n.get("variantEffects", []):
         if isinstance(ve, dict):
             vname = clean_poe_text(ve.get("name", ""))
-            vstats = " / ".join(clean_poe_text(s) for s in ve.get("stats", []) if not s.startswith("<span class=\"secondary\">"))
-            if not vstats:
-                vstats = " / ".join(clean_poe_text(s) for s in ve.get("stats", []))
+            raw_vstats = [clean_poe_text(s) for s in ve.get("stats", []) if not s.startswith("<span class=\"secondary\">")]
+            raw_vstats = [s for s in raw_vstats if s and not is_internal_stat_line(s)]
+            if not raw_vstats:
+                raw_vstats = [clean_poe_text(s) for s in ve.get("stats", [])]
+                raw_vstats = [s for s in raw_vstats if s and not is_internal_stat_line(s)]
+            vstats = " / ".join(raw_vstats)
             variants.append(f"{vname}：{vstats}" if (vname and vstats) else (vname or vstats))
     pm = plan_map.get(nid, {})
     c_idx = CHOICE_NUM.get(nid)
@@ -298,12 +306,7 @@ for nid in sorted(core_ids):
         choice_str = f"【選 {c_idx}】{raw_choice}"
     else:
         choice_str = raw_choice
-    raw_short = "起點" if nid == START else SHORT_EFFECT.get(nid, n.get("name", ""))
-    if c_idx and nid != START:
-        clean_short = raw_short.lstrip("★").replace("選:", "")
-        short_str = f"★[{c_idx}]{clean_short}"
-    else:
-        short_str = raw_short
+    short_str = "起點" if nid == START else SHORT_EFFECT.get(nid, n.get("name", ""))
     raw_icon = n.get("icon", "")
     icon_file = ("./icons/atlas/" + os.path.splitext(os.path.basename(raw_icon))[0] + ".webp") if raw_icon else ""
     svg_nodes.append({
@@ -851,21 +854,24 @@ HTML = f"""<!DOCTYPE html>
   .atlas-node {{ cursor: pointer; }}
   .atlas-node:hover circle.ring {{ stroke: #fff !important; stroke-width: 34 !important; }}
   .node-label {{
-    font-size: 50px; font-weight: 800; fill: #f8fafc;
+    font-size: 34px; font-weight: 800; fill: #f8fafc;
     pointer-events: none;
   }}
-  .node-label.long {{ font-size: 42px; }}
-  .node-label.star {{ fill: #fde68a; }}
+  .node-label.long {{ font-size: 30px; }}
+  .node-label.sub {{ font-size: 28px; font-weight: 900; fill: #cbd5e1; }}
+  .node-label.sub.choice {{ fill: #34d399; }}
+  .node-label.sub.core {{ fill: #fde68a; }}
   .node-label.done {{ fill: #6ee7b7; }}
   .node-label.sel {{ fill: #ffffff; }}
   .node-pill {{
-    fill: rgba(9, 12, 18, 0.9);
-    stroke: rgba(148, 163, 184, 0.28);
+    fill: rgba(9, 12, 18, 0.93);
+    stroke: rgba(148, 163, 184, 0.34);
     stroke-width: 6px;
     pointer-events: none;
   }}
+  .node-pill.multi {{ stroke: rgba(16, 185, 129, 0.65); }}
   .node-pill.sel {{ stroke: #e5bd6c; stroke-width: 10px; }}
-  .node-pill.done {{ stroke: rgba(52, 211, 153, 0.55); }}
+  .node-pill.done {{ stroke: rgba(52, 211, 153, 0.65); }}
   .atlas-detail {{
     background: var(--bg-elev);
     border: 1px solid var(--border);
@@ -1896,51 +1902,59 @@ function renderAtlasSvg() {{
     // Explicit 1/2/3 choice badge at top-left for multi-choice nodes (always visible!)
     if (n.choiceIdx) {{
       const cx = n.x - r * 0.72, cy = n.y - r * 0.72;
-      const bw = 78, bh = 54;
+      const bw = 96, bh = 62;
       const cr = document.createElementNS(ns, "rect");
       cr.setAttribute("x", cx - bw / 2); cr.setAttribute("y", cy - bh / 2);
       cr.setAttribute("width", bw); cr.setAttribute("height", bh);
-      cr.setAttribute("rx", 14);
+      cr.setAttribute("rx", 16);
       cr.setAttribute("fill", "#10b981");
       cr.setAttribute("stroke", "#0b0d12");
       cr.setAttribute("stroke-width", "10");
       g.appendChild(cr);
 
       const ct = document.createElementNS(ns, "text");
-      ct.setAttribute("x", cx); ct.setAttribute("y", cy + 13);
+      ct.setAttribute("x", cx); ct.setAttribute("y", cy + 15);
       ct.setAttribute("text-anchor", "middle");
       ct.setAttribute("fill", "#052e16");
-      ct.setAttribute("font-size", "34");
+      ct.setAttribute("font-size", "40");
       ct.setAttribute("font-weight", "900");
       ct.textContent = "選" + String(n.choiceIdx);
       g.appendChild(ct);
     }}
 
-    // Show ultra-crisp concise EFFECT summary in a dark pill beneath every main node
+    // 2-line dark pill beneath every main node: Line 1 = official in-game name, Line 2 = plain-Chinese choice/effect
     if (!n.isSmall && !n.isStart) {{
-      const txt = n.short || n.name;
-      const isStar = txt.startsWith("★");
-      const isLong = txt.length >= 6;
-      const charW = isLong ? 40 : 48;
-      const pillW = Math.min(340, Math.max(190, txt.length * charW + 26));
-      const pillH = 70;
-      const pillY = n.y + r + 14;
+      const line1 = n.name;
+      const line2 = n.choiceIdx ? `選${{n.choiceIdx}}：${{n.short || ""}}` : (n.short || "");
+      const maxLen = Math.max(line1.length, line2.length * 0.88);
+      const pillW = Math.min(360, Math.max(210, Math.round(maxLen * 36 + 34)));
+      const pillH = 84;
+      const pillY = n.y + r + 6;
       const bgRect = document.createElementNS(ns, "rect");
       bgRect.setAttribute("x", n.x - pillW / 2);
       bgRect.setAttribute("y", pillY);
       bgRect.setAttribute("width", pillW);
       bgRect.setAttribute("height", pillH);
       bgRect.setAttribute("rx", 16);
-      bgRect.setAttribute("class", "node-pill" + (isSel ? " sel" : (done ? " done" : "")));
+      bgRect.setAttribute("class", "node-pill" + (n.choiceIdx ? " multi" : "") + (isSel ? " sel" : (done ? " done" : "")));
       g.appendChild(bgRect);
 
-      const lbl = document.createElementNS(ns, "text");
-      lbl.setAttribute("x", n.x);
-      lbl.setAttribute("y", pillY + 49);
-      lbl.setAttribute("text-anchor", "middle");
-      lbl.setAttribute("class", "node-label" + (isLong ? " long" : "") + (isStar ? " star" : "") + (isSel ? " sel" : (done ? " done" : "")));
-      lbl.textContent = txt;
-      g.appendChild(lbl);
+      const lbl1 = document.createElementNS(ns, "text");
+      lbl1.setAttribute("x", n.x);
+      lbl1.setAttribute("y", pillY + 36);
+      lbl1.setAttribute("text-anchor", "middle");
+      lbl1.setAttribute("class", "node-label" + (line1.length >= 7 ? " long" : "") + (isSel ? " sel" : (done ? " done" : "")));
+      lbl1.textContent = line1;
+      g.appendChild(lbl1);
+
+      const isCore = [23851, 59620, 52081, 58273, 29194, 23554, 56668, 46509, 1621].includes(Number(n.id));
+      const lbl2 = document.createElementNS(ns, "text");
+      lbl2.setAttribute("x", n.x);
+      lbl2.setAttribute("y", pillY + 71);
+      lbl2.setAttribute("text-anchor", "middle");
+      lbl2.setAttribute("class", "node-label sub" + (n.choiceIdx ? " choice" : (isCore ? " core" : "")));
+      lbl2.textContent = line2.length > 13 ? line2.slice(0, 12) + "…" : line2;
+      g.appendChild(lbl2);
     }}
 
     g.addEventListener("click", () => {{
@@ -2000,7 +2014,16 @@ function renderDetail(id) {{
         </div>`;
       }}).join("")}}</div></div>`
     : "";
-  const choiceHtml = n.choice ? `<div class="detail-choice">★ 惡魔貓推薦選法：${{n.choice}}</div>` : "";
+  const recVarText = (n.choiceIdx && n.variants[n.choiceIdx - 1]) ? n.variants[n.choiceIdx - 1] : "";
+  const choiceHtml = n.choiceIdx
+    ? `<div class="detail-choice">
+         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px;">
+           <span style="display:inline-flex;align-items:center;justify-content:center;padding:2px 10px;border-radius:6px;background:#10b981;color:#052e16;font-weight:900;font-size:0.95rem;">推薦選 ${{n.choiceIdx}}</span>
+           <span>${{n.short || ""}}</span>
+         </div>
+         ${{recVarText ? `<div style="font-size:0.86rem;color:#ecfdf5;font-weight:600;line-height:1.5;">遊戲內原文：${{recVarText}}</div>` : ""}}
+       </div>`
+    : (n.choice ? `<div class="detail-choice">★ 推薦選法：${{n.choice}}</div>` : "");
   const stepBadge = n.step
     ? `<span class="tag p${{n.phase}}">第 ${{n.step}} 步 • ${{PHASE_LABELS[n.phase]}}</span>`
     : `<span class="tag">${{n.isStart ? "輿圖起點（免點數）" : "傳奇地圖可選小點"}}</span>`;
@@ -2017,8 +2040,11 @@ function renderDetail(id) {{
     <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
       ${{n.icon ? `<img class="atlas-ic-round" style="width:44px;height:44px;flex:0 0 44px;" src="${{n.icon}}" alt="">` : ''}}
       <div>
-        <div class="detail-title" style="margin:0;">${{n.short || n.name}}</div>
-        <div class="muted">遊戲內原名：<strong>${{n.name}}</strong></div>
+        <div class="detail-title" style="margin:0;display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span>${{n.name}}</span>
+          ${{n.choiceIdx ? `<span style="padding:2px 9px;border-radius:6px;background:#10b981;color:#052e16;font-size:0.88rem;font-weight:900;">選 ${{n.choiceIdx}}</span>` : ''}}
+        </div>
+        <div class="muted">${{n.short || ""}}</div>
       </div>
     </div>
     ${{choiceHtml}}
@@ -2075,8 +2101,12 @@ function renderChecklist() {{
         <span class="step-num" style="background:${{bg}}">${{n.step}}</span>
         ${{n.icon ? `<img class="atlas-ic-round" src="${{n.icon}}" alt="">` : ""}}
         <div class="step-body">
-          <div class="step-name">${{n.short || n.name}} <span class="muted" style="font-weight:600;font-size:0.84rem;">(${{n.name}})</span> ${{n.choiceIdx ? `<span class="tag" style="font-size:0.8rem;padding:2px 8px;margin-left:4px;background:rgba(16,185,129,0.2);color:#6ee7b7;border-color:rgba(16,185,129,0.6);font-weight:800;">選 ${{n.choiceIdx}}</span>` : (n.isMulti ? '<span class="tag" style="font-size:0.78rem;padding:2px 7px;margin-left:4px;color:#6ee7b7;">多選可換</span>' : '')}}</div>
-          ${{n.choice ? `<div class="step-choice">★ ${{n.choice}}</div>` : ""}}
+          <div class="step-name">
+            ${{n.name}}
+            ${{n.choiceIdx ? `<span class="tag" style="font-size:0.84rem;padding:2px 9px;margin-left:5px;background:#10b981;color:#052e16;border-color:#10b981;font-weight:900;">選 ${{n.choiceIdx}}</span>` : (n.isMulti ? '<span class="tag" style="font-size:0.78rem;padding:2px 7px;margin-left:4px;color:#6ee7b7;">多選可換</span>' : '')}}
+            <span class="muted" style="font-weight:600;font-size:0.86rem;margin-left:4px;">— ${{n.short || ""}}</span>
+          </div>
+          ${{n.choiceIdx && n.variants[n.choiceIdx - 1] ? `<div class="step-choice">★ 選 ${{n.choiceIdx}} 原文：${{n.variants[n.choiceIdx - 1]}}</div>` : (n.choice ? `<div class="step-choice">★ ${{n.choice}}</div>` : "")}}
           <div class="step-tip">${{n.tip}}</div>
         </div>
       </div>
