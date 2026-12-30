@@ -374,15 +374,21 @@ CATALOG = {
     ]
 }
 
+REGEX_DAILY_SELF = [
+    ("⭐ 平常刷圖「自用挑肥詞」（貼進碑牌頁直接抓來塞圖）", "效用|物品數量|稀有度|怪群|額外稀有怪|換界石", "挑給自己日常刷 T15／山地／要塞用的好詞碑牌（有亮就拿去配 2 輻照＋1 總督或 3 輻照塞滿 3 洞）。", "./icons/tablet_irradiated.webp"),
+    ("🚨 先抓出「天價高價詞」鎖著賣（別不小心燒掉！）", "無盡深淵|個維里|遺物擁有|額外重骰|褻瀆通貨|金幣|穩定|胎贈", "洗完碑牌先貼這串！亮起來的全部移開拿去查價賣 C/D（深淵／裂痕／探險／祭祀高價詞），剩下的輻照／總督拿去自己平常刷圖燒。", "./icons/orb_chaos.webp"),
+    ("🛡️ 探險洗詞快篩（沒亮全部點金洗掉）", "\"個維里\"", "惡魔貓 12/30 實測：探險沒「維里西姆滿溢機率出額外遺物」基本沒價；蛻變→增幅後搜這串，沒亮直接點金洗！", "./icons/tablet_expedition.webp"),
+]
+
 REGEX_TABLETS = [
-    ("深淵碑牌（白板 ~15–16C，最貴！）", "效用|變動詞|奇額|外盜|無盡深淵|褻瀆通貨|已關閉|深淵詞|道深淵|額外稀有怪", "含「通往無盡深淵」單條天價；前期白板可直接賣，中後期照正則挑來洗。", "./icons/tablet_abyss.webp"),
-    ("祭祀碑牌（洗重骰次數翻倍賣）", "額外變動|傳奇怪物|額外重骰|預兆", "用便宜 C 洗出「額外重骰 2–3 次」＋效用能賣十幾 D！", "./icons/tablet_ritual.webp"),
-    ("裂痕碑牌（金幣車＋催化劑）", "效用|變動詞|奇額|外盜|穩定|胎贈|之血|金幣", "配效用／金幣／穩定出高詞非常值錢。", "./icons/tablet_breach.webp"),
-    ("探險碑牌（核平區養遺物神級）", "\"效用|變動詞|奇額|外盜|個維|日誌|符文詞|符文怪物會\"", "帶「額外維里西姆遺物＋效用＋額外變動詞」頂配炒到 60D+！", "./icons/tablet_expedition.webp"),
-    ("輻照（照耀）碑牌（0門檻塞圖用）", "效用|變動詞|奇額|外盜", "前期直接塞 3 顆進地圖裝置強制生 2–3 個機制狂掉碑牌。", "./icons/tablet_irradiated.webp"),
-    ("總督碑牌（頭目加成）", "效用|變動詞|奇額|外盜|物品數量", "打聖母殿／聖祖殿／強化頭目必搭。", "./icons/tablet_boss.webp"),
-    ("譫妄碑牌", "效用|變動詞|奇額|生成傳奇|破碎|斷片|召喚|程度", "中後期鋪譫妄用。", "./icons/tablet_delirium.webp"),
-    ("神廟碑牌", "水晶|機率|效用|變動詞|奇額|外盜", "走北方瓦爾神廟時篩選。", "./icons/tablet_temple.webp"),
+    ("輻照（照耀）碑牌（日常 3 洞主力！）", "效用|變動詞|奇額|外盜", "平常刷圖必帶：區域 +1 等＋強制塞額外機制；沒亮高價詞的直接點金自用，亮「效用＋額外變動詞」可高賣或留著配肥圖。", "./icons/tablet_irradiated.webp"),
+    ("總督碑牌（打頭目圖／聖母聖祖殿必帶）", "效用|變動詞|奇額|外盜|物品數量", "有地圖王的格子配 1 顆，強化頭目掉換界石與物品數量；平常缺票或衝王圖必塞。", "./icons/tablet_boss.webp"),
+    ("深淵碑牌（白板 ~15–16C，最貴！）", "效用|變動詞|奇額|外盜|無盡深淵|褻瀆通貨|已關閉|深淵詞|道深淵|額外稀有怪", "含「無盡深淵／褻瀆通貨」天價（好詞賣 10–24C+）；前期白板與亮詞優先賣錢換裝。", "./icons/tablet_abyss.webp"),
+    ("裂痕碑牌（1.0 金幣車主角！）", "效用|變動詞|奇額|外盜|穩定|胎贈|之血|金幣", "1.0 金幣車都靠裂痕開！裂痕碑牌配「效用／金幣／穩定」出三金怪超貴，千萬別隨便燒掉。", "./icons/tablet_breach.webp"),
+    ("祭祀碑牌（洗重骰次數翻倍賣）", "額外變動|傳奇怪物|額外重骰|預兆", "洗出「額外重骰 2–3 次」＋效用能賣高價；自用刷預兆也認這 4 個詞。", "./icons/tablet_ritual.webp"),
+    ("探險碑牌（核平區養遺物神級）", "\"效用|變動詞|遺物擁有|個維里\"", "12/30 惡魔貓新版正則！核心認「維里西姆（個維里）＋遺物擁有＋效用＋變動詞」，沒亮直接點金洗。", "./icons/tablet_expedition.webp"),
+    ("譫妄碑牌", "效用|變動詞|奇額|生成傳奇|破碎|斷片|召喚|程度", "刷譫妄塗油情緒或鋪譫妄時篩選。", "./icons/tablet_delirium.webp"),
+    ("神廟碑牌", "水晶|機率|效用|變動詞|奇額|外盜", "走北方瓦爾神廟做雙腐化時篩選。", "./icons/tablet_temple.webp"),
 ]
 
 REGEX_MAPS = [
@@ -568,6 +574,7 @@ SQUIRE_GEAR = [
 
 catalog_json = json.dumps(CATALOG, ensure_ascii=False)
 atlas_json = json.dumps({"nodes": svg_nodes, "edges": svg_edges, "bounds": bounds}, ensure_ascii=False)
+regex_daily_self_json = json.dumps(REGEX_DAILY_SELF, ensure_ascii=False)
 regex_tablets_json = json.dumps(REGEX_TABLETS, ensure_ascii=False)
 regex_maps_json = json.dumps(REGEX_MAPS, ensure_ascii=False)
 squire_gear_json = json.dumps(SQUIRE_GEAR, ensure_ascii=False)
@@ -1367,9 +1374,18 @@ HTML = f"""<!DOCTYPE html>
 </section>
 
 <section class="view" id="view-game-regex">
+  <div class="card gold">
+    <h2>🎯 平常刷圖帶哪 3 顆碑牌？＋ 洗碑牌黃金順序（點出「卓越之境」後必看）</h2>
+    <ul class="clean">
+      <li><strong>日常推圖／農山地標配（3 格塞滿）</strong>：<strong>2× 輻照碑牌 ＋ 1× 總督碑牌</strong>（沒頭目的格子就塞 <strong>3× 輻照</strong>）；想順便賺單一機制再換 1 格成便宜自用版（裂痕／深淵／祭祀）。</li>
+      <li><strong>洗碑牌黃金步驟（惡魔貓 12/30 口訣）</strong>：先 <strong>蛻變 → 增幅</strong>，貼下方正則看有沒有亮 → <strong>沒亮直接用點金石洗</strong>（吃滿卓越之境稀有＋1詞）；<strong>有亮高價詞再上富豪、崇高</strong>拚滿詞賣大錢！</li>
+      <li><strong>原則一句話</strong>：<strong>亮「天價詞」的鎖起來賣 C/D，沒亮但有「效用／數量／稀有度」的輻照＆總督自己拿去燒圖！</strong></li>
+    </ul>
+    <div id="regexDailySelf" style="margin-top:10px;"></div>
+  </div>
   <div class="card sky">
-    <h2>📋 1.0 倉庫搜尋正則（點一下自動複製，進遊戲倉庫搜尋框 <span class="kbd">Ctrl+V</span>）</h2>
-    <div class="muted">整理自惡魔貓《流亡者典籍》1.0 正則庫：亮起來的就是高價／高詞綴碑牌與肥圖！</div>
+    <h2>📋 1.0 倉庫搜尋正則（點一下自動複製，進遊戲倉庫右下搜尋框 <span class="kbd">Ctrl+V</span>）</h2>
+    <div class="muted">同步整理自惡魔貓《流亡者典籍》1.0 正則庫（2026-12-30 最新版）：亮起來的就是高價／高詞綴碑牌與肥圖！</div>
   </div>
   <div class="grid-2">
     <div>
@@ -1661,6 +1677,7 @@ HTML = f"""<!DOCTYPE html>
 <script>
 const CATALOG = {catalog_json};
 const ATLAS = {atlas_json};
+const REGEX_DAILY_SELF = {regex_daily_self_json};
 const REGEX_TABLETS = {regex_tablets_json};
 const REGEX_MAPS = {regex_maps_json};
 const TRADE2_BASE = "{TRADE2_BASE}";
@@ -2217,6 +2234,7 @@ renderHierarchySelectors();
 setScope(curScope, curView);
 applySvgZoom();
 updateAtlasUI();
+renderRegex(REGEX_DAILY_SELF, "regexDailySelf");
 renderRegex(REGEX_TABLETS, "regexTablets");
 renderRegex(REGEX_MAPS, "regexMaps");
 renderGearCards();
