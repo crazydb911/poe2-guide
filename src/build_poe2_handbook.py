@@ -375,8 +375,9 @@ CATALOG = {
 }
 
 REGEX_DAILY_SELF = [
-    ("⭐ 平常刷圖「自用挑肥詞」（貼進碑牌頁直接抓來塞圖）", "效用|物品數量|稀有度|怪群|額外稀有怪|換界石", "挑給自己日常刷 T15／山地／要塞用的好詞碑牌（有亮就拿去配 2 輻照＋1 總督或 3 輻照塞滿 3 洞）。", "./icons/tablet_irradiated.webp"),
-    ("🚨 先抓出「天價高價詞」鎖著賣（別不小心燒掉！）", "無盡深淵|個維里|遺物擁有|額外重骰|褻瀆通貨|金幣|穩定|胎贈", "洗完碑牌先貼這串！亮起來的全部移開拿去查價賣 C/D（深淵／裂痕／探險／祭祀高價詞），剩下的輻照／總督拿去自己平常刷圖燒。", "./icons/orb_chaos.webp"),
+    ("⚡ 趕路／普通圖直接抓類型（高價已分倉放最省事）", "輻照|總督", "高價碑牌分開放好後，平常推圖／趕路直接搜這串抓「2 輻照＋1 總督」（或 3 輻照）塞滿 3 洞最快！（掉率解鎖：輻照需輿圖左下『億萬年的汙染』、總督需右下『億萬年的宰制』）", "./icons/tablet_irradiated.webp"),
+    ("🔥 核平區／淨化區／強王肥圖挑「自用神詞」", "效用|物品數量|稀有度|怪群|額外稀有怪|換界石", "進核平區、淨化區或高獎勵肥圖前，改貼這串從自用倉挑出效用／數量／稀有怪最肥的碑牌來燒。", "./icons/tablet_boss.webp"),
+    ("🚨 洗完先抓「天價高價詞」鎖著賣（別誤燒！）", "無盡深淵|個維里|遺物擁有|額外重骰|褻瀆通貨|金幣|穩定|胎贈", "洗完碑牌先貼這串！亮起來的全部移去賣倉查價賣 C/D（深淵／裂痕／探險／祭祀高價詞），沒亮的輻照／總督放自用倉。", "./icons/orb_chaos.webp"),
     ("🛡️ 探險洗詞快篩（沒亮全部點金洗掉）", "\"個維里\"", "惡魔貓 12/30 實測：探險沒「維里西姆滿溢機率出額外遺物」基本沒價；蛻變→增幅後搜這串，沒亮直接點金洗！", "./icons/tablet_expedition.webp"),
 ]
 
@@ -395,7 +396,8 @@ REGEX_MAPS = [
     ("挑高換界石掉落 ≥120%（招募前哨／雙王必挑）", "換界石掉落.*(1[2-9][0-9])", "打國戰招募前哨必挑 ≥130%＋放滿 3 碑牌才招滿 1,000 兵！", "./icons/waystone.webp"),
     ("挑高物品稀有度 ≥40%", "物品稀有度.*([4-9][0-9]|[1-9][0-9]{2})", "把 4 改成 3 就能放寬到 ≥30%。", "./icons/waystone.webp"),
     ("挑高怪物效能 ≥30%", "怪物效能.*([3-9][0-9]|[1-9][0-9]{2})", "怪物效用越高越肥但也越硬，機體成形再挑高。", "./icons/waystone.webp"),
-    ("挑指定階級地圖（例如 T14）", "\"階級 14\"", "把 14 改成 15 或 16 即可抓 T15／T16。", "./icons/waystone.webp"),
+    ("挑指定階級地圖（T15 / 瓦出 T16）", "\"階級 15\"", "自然最高只掉 T15（Lv 79）；要拿 T16 需拿 6 詞稀有 T15 用瓦爾寶珠腐化（小機率 +1 階），改 16 即可找 T16。", "./icons/waystone.webp"),
+    ("🏺 絲克瑪試煉 4 層聖物篩選（先衝 75% 榮譽抗性）", "榮譽抗性|最大榮譽|移動速度|商人|頭目|揭露", "跑第 3／4 昇華必備：優先把「榮譽抗性」湊滿 75%，剩下格子補最大榮譽、移速、商人選項與揭露房間！", "./icons/orb_alchemy.webp"),
 ]
 
 TRADE2_BASE = "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/"
@@ -403,7 +405,7 @@ TRADE2_BASE = "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20
 SQUIRE_GEAR = [
     {
         "stage": "p0",
-        "badge": "Lv 83 P0 傷害首選",
+        "badge": "中期 P0 傷害首選",
         "badgeClass": "hot",
         "name": "帝國之劍（高三元素・低攻速高單下）",
         "icon": "./icons/gear_imperial_sword.webp",
@@ -411,12 +413,12 @@ SQUIRE_GEAR = [
         "priceHint": "約 10–19C（~0.5–1D，CP 值最高！）",
         "filters": ["基底集結 12%", "元素 DPS ≥ 380", "攻速 ≤ 1.55（防灌水）", "Available"],
         "higherBetter": "單下總傷害（把面板物理＋火＋冰＋電加起來比，攻速越慢單下傷越高、侍從吃越多！） ＞ 未汙染 0 洞／0 品質（買回自己敲 20%＋打洞插高階暴風符文）。",
-        "note": "🔥 取代 Lv 69 Viper Saw 的頭號增傷升級！純高物理劍被別的流派炒貴，三元素點傷便宜又強，侍從全吃元素武裝與降抗。",
+        "note": "🔥 78 級進異界後的頭號增傷升級！純高物理劍被別的流派炒貴，三元素點傷便宜又強，侍從全吃元素武裝與降抗。",
         "searchId": "H4sIAL09M2sC_1WO0QqCUAyGXyV2LaLmifQNuu4yQlYuGJyjR51WyHn3llTYdjH4_u3_N8MgKOMA5QytF24bKAEnZIsXSxAikKcnZQfnqWe0m-O97WuI4MZWqF8OqRvZO2qkWsG1XvtlOlb37T5RV_wQfECZxsYErWj5Rflp_qZi8xelAteK2XnLV5b4fVDlabEzmcmTQncntCP9wtIshLP2C3YJKDXnAAAA",
     },
     {
         "stage": "p0",
-        "badge": "Lv 83 P0 1D 頂檔",
+        "badge": "中期 P0 1D 頂檔",
         "badgeClass": "hot",
         "name": "帝國之劍（全高單下總傷・物元通吃）",
         "icon": "./icons/gear_imperial_sword.webp",
@@ -424,59 +426,59 @@ SQUIRE_GEAR = [
         "priceHint": "約 1D（18–25C，保證單下 ≥355+）",
         "filters": ["基底集結 12%", "總 DPS ≥ 550", "攻速 ≤ 1.55", "Available"],
         "higherBetter": "物理＋三元素單下平均總傷（攻速鎖在 1.55 以下＝每把都是實打實高單下傷！） ＞ 未打洞／未敲質（物理＋電混傷敲 20% 品質＋插高階暴風符文再多 +22 DPS）。",
-        "note": "2D 13C 預算下直接花 ~1D 拿下這檔主手，給侍從的基礎點傷直接比現在多 +60%+！",
+        "note": "預算夠直接花 ~1D 拿下這檔主手，給侍從的基礎點傷直接比過渡武器多 +60%+！",
         "searchId": "H4sIAL09M2sC_1WO0QqCUAyGXyV2LaLiCfQNuu4yRFYuGJyjJ92xQs67t6TCtouNb_v3b4FJUMIE9QKDFx56qAFnZItnSxATkKcnZQfnaWS0u-N9GDtI4MpWaFyFdAvsHfXSbuCm7fxaHOtxYzI9ih-CD6jz1JiokayvKD8tX1Ps_5x0wJ1idt7yhSV9C9oyr_amMGVW6e6MNtDPLC9ibDRfFPT-WOYAAAA",
     },
     {
         "stage": "p0",
-        "badge": "Lv 83 P0 補血混抗",
+        "badge": "中期 P0 補血混抗",
         "badgeClass": "hot",
-        "name": "2 護符槽・高血混抗腰帶（免鎖三抗！）",
+        "name": "2 護符槽・高血混抗腰帶（三抗滿免鎖抗！）",
         "icon": "./icons/gear_belt.webp",
         "slot": "玩家腰帶",
-        "priceHint": "約 3–6C（取代現有 T10 +14 血舊腰帶）",
+        "priceHint": "約 3–6C（衝高血＋混抗最省）",
         "filters": ["護符槽 ≥ 2", "生命 ≥ 100", "力量 ≥ 25", "混抗 ≥ 20%", "Available"],
-        "higherBetter": "最大生命（120+ 同時直接放大聖焰連結火點！） ＞ 混沌抗性（補目前 17% 最大防禦短板） ＞ 力量（30+） ＞ 護甲。",
-        "note": "實算你三抗溢抗火+39%／冰+43%／電+42%，腰帶完全不必鎖火冰電抗，專買高血＋混抗又便宜又強！",
+        "higherBetter": "最大生命（120+ 同時直接放大聖焰連結火點！） ＞ 混沌抗性（拉高紅圖混沌生存） ＞ 力量（30+） ＞ 護甲。",
+        "note": "只要三元素抗性已溢滿，腰帶完全不必鎖火冰電抗，專買高血＋高混抗＋2～3 護符槽最便宜又強！",
         "searchId": "H4sIAMw4M2sC_3WOXQ6CMBCE77LPhkD5UbiKMaTAqk1WinQhGsLdXdDEGmL6sO12vpmZwLHmwUExge3Y2BYK0KM2pCtCmHdwNsTYrwJ-dlh6b-9aa8aL7Z-_PnWNzsk2qJAY5lnserz_saCRlnHTDygOal7VSzn5PL6zF8u2Aa-TfJhG1ubWkakNBwtQRkmUqVzluRLtqGnA1dhIJ_HdfRh8-Ews8jjZh0m8YaIw_FKdw6GxwXuUbFlT6bjH9sLXbVr6L07qxckhU2m-hSTtJOcF-5mSuJsBAAA",
     },
     {
         "stage": "p0",
-        "badge": "Lv 83 P0 換右戒",
+        "badge": "Lv 90 P0 換右戒",
         "badgeClass": "p1",
-        "name": "高血力量・冰混抗戒指（取代 0 血右戒）",
+        "name": "高血力量・高冰混抗戒指（補血補混抗首選）",
         "icon": "./icons/gear_kulemak.webp",
         "slot": "玩家右戒（Ring 2）",
-        "priceHint": "約 5–8C",
-        "filters": ["生命 ≥ 90", "力量 ≥ 25", "冰抗 ≥ 25%", "混抗 ≥ 18%", "Available"],
-        "higherBetter": "最大生命（110+） ＞ 混沌抗性（25%+） ＞ 力量（30+） ＞ 冰冷抗性（實算換掉舊右戒至少需補 ≥23% 冰抗才能維持 75% 滿抗）。",
-        "note": "原本右戒 Armageddon Gyre 0 血 0 混抗還佔 2 條侍從吃不到的廢詞，換這顆直接多 +100 血＋+20% 混抗。",
+        "priceHint": "約 10–30C（依冰抗門檻微調）",
+        "filters": ["生命 ≥ 90", "力量 ≥ 25", "冰抗 ≥ 25%（缺冰抗拉高到 63%+）", "混抗 ≥ 18%", "Available"],
+        "higherBetter": "最大生命（110+） ＞ 混沌抗性（25%+ 直接衝滿 75% 混抗！） ＞ 力量（30+） ＞ 冰冷抗性（換前先看自身未插旗冰溢抗，確保不掉出 75%）。",
+        "note": "淘汰 0 血 0 混抗過渡戒的第一首選，一口氣同時補齊生命、力量與滿混抗。",
         "searchId": "H4sIAEY-M2sC_32O0W7DIAxF_8XPU9SRdA35lWlCjLgpkgcZOFGrin-fk-4hVdWKB4Ptc7hXyGx5ytBdIY7sY4AO7Gw92W9CKG9w9MSY1gW-jGg2783VWcYhpsu9xznMWbpV8mGAUkSX8PeJgmZayo89Q9eqsm4v4WT4eft7UYYeNplk4Htp43kk7zxXC2BqpXXdHHZNLbuzpQlXsZdMeifaf2jMOPWxuhXDkS2ZzAnDwKcHUO1fgy5SbxJmLwmCw5f8fVqlVd20H2qvH6D3tpQvOX8YeCotpgEAAA",
     },
     {
         "stage": "p0",
-        "badge": "Lv 83 P0 項鍊平替 A",
+        "badge": "中期 P0 項鍊平替 A",
         "badgeClass": "p1",
-        "name": "高血＋高力＋精魂 黃項鍊（免降清晰 II！）",
+        "name": "高血＋高力＋精魂 黃項鍊（免降光環！）",
         "icon": "./icons/gear_astramentis.webp",
         "slot": "玩家項鍊（55D 均衡之符前最強平替）",
-        "priceHint": "約 5–12C（二選一：偏精魂光環版）",
+        "priceHint": "約 5–15C（二選一：偏精魂光環版）",
         "filters": ["生命 ≥ 90", "總力量 ≥ 45", "精魂 ≥ 30", "Available"],
-        "higherBetter": "總力量（55+ 或力量＋全能力） ＞ 最大生命（100+ 放大聖焰） ＞ 精魂（30+ 直接解決 -10 精魂超支，活力 II＋清晰 II 全開還剩 20 精魂！）。",
-        "note": "均衡之符實價 55D 還很遠，先花幾 C 換掉現在 0 血 0 精魂的舊項鍊；打完譫妄 5 王記得塗「遠距關係」。",
+        "higherBetter": "總力量（55+ 或力量＋全能力） ＞ 最大生命（100+ 放大聖焰） ＞ 精魂（30+ 方便全開活力 II＋清晰 II）。",
+        "note": "均衡之符實價 55D 前先用高血力黃項鍊過渡；解鎖凋萎敗柳後塗「群體癲狂」或「重度飲用者」（天賦已點遠距關係勿重塗）。",
         "searchId": "H4sIAEY-M2sC_3WOUQ6CQAxE79JvQxBQhKsYQypU3aSwyBYCMdzdgiaixOxHt-3M6zzACUrrIH2ArcXYClLADg3jmQnGDVwMCzWzQIaaskW_-OYodLXN8M3Jc3JOpx6WLZPAOCqwofsfCHc8lRJ7SA_BOKuneLo8vq5P0KqARSpdmELH1NdsciPeZMjCIEnCKPajULUdcksz2GiqxFfs21Q7agvrvUomVpAzJw1VV7mtjNHuY_y5lhy2QeTH8X5lCvXaSd8TbTIcSGgBAAA",
     },
     {
         "stage": "p0",
-        "badge": "Lv 83 P0 項鍊平替 B",
+        "badge": "中期 P0 項鍊平替 B",
         "badgeClass": "p1",
-        "name": "高血＋高力＋混抗 黃項鍊（衝滿混抗版）",
+        "name": "高血＋高力＋混抗 血石項鍊（衝滿混抗版）",
         "icon": "./icons/gear_astramentis.webp",
         "slot": "玩家項鍊（55D 均衡之符前最強平替）",
-        "priceHint": "約 5–10C（二選一：偏混抗坦度版）",
+        "priceHint": "約 5–15C（二選一：偏高血混抗坦度版）",
         "filters": ["生命 ≥ 90", "總力量 ≥ 45", "混抗 ≥ 18%", "Available"],
-        "higherBetter": "總力量（55+） ＞ 最大生命（100+） ＞ 混沌抗性（25%+，配腰帶＋右戒可直接把全身混抗拉上 60–75%！）。",
-        "note": "選這條的話，權杖「冰雪之心」記得把清晰 II 降回清晰 I（剛好 200/200 精魂不超支）。",
+        "higherBetter": "總力量／全能力 ＞ 最大生命（血石基底再送 +40 血） ＞ 混沌抗性（25%+，配腰帶＋右戒直衝 75% 混抗！）。",
+        "note": "搭配高精魂時序權杖（瞬息）時完全不缺精魂，直接用血石＋混抗衝最高坦度與聖焰火點。",
         "searchId": "H4sIAEY-M2sC_3WO0Q6CMAxF_6XPhuhAZfyKMaRC1SWVIStEY_bvFjQRY8weurb3nt4HBEHpAxQP8K0430ABOKBjPDBBXMDRsVA3CeTeUjnrZ98KhU6-u39zqopC0GmCl55JIEYFdnT9A-GBx3LBGxS5iZN6jKfL3ev6CG1qmKXShat1TLeWXeUkGQ1laqxNs-0yS1U7IPc0gZ2mskvFvk1toL72yauU4gW5DNJRc5LzjzFbf4zf14w1aZZvzNr-mFZ5jHt9T7qY2eZoAQAA",
     },
     {
@@ -494,15 +496,15 @@ SQUIRE_GEAR = [
     },
     {
         "stage": "p1",
-        "badge": "Lv 84 第 3 珠寶洞",
+        "badge": "核心藍寶石（2 洞標配）",
         "badgeClass": "p2",
-        "name": "第 3 顆 存在範圍＋召喚攻施速 藍寶石",
+        "name": "存在範圍＋召喚攻施速 藍寶石珠寶",
         "icon": "./icons/gear_jewel.webp",
-        "slot": "玩家第 3 珠寶洞（4 點天賦可開）",
-        "priceHint": "約 1–3C 起",
+        "slot": "玩家天賦珠寶洞（對標惡魔貓 Lv 97 雙洞配置）",
+        "priceHint": "約 2–10C 起",
         "filters": ["存在範圍 ≥ 16%", "召喚物攻施速 ≥ 3%", "Available"],
         "higherBetter": "存在範圍（20–24% T1 最優先，防止侍從飛遠斷集結劍與聖焰！） ＞ 召喚物攻擊和施法速度（4%） ＞ 召喚物抗性／生命回復。",
-        "note": "目前已插 Maelstrom Creed 與 Pandemonium Bliss 兩顆；Lv 84 洗掉霸體＋升級走 4 點開第 3 珠寶洞直插！",
+        "note": "惡魔貓 Lv 97 也只開 2 顆珠寶洞！已插滿 2 顆存在範圍＋4% 召速後，不需花 5+ 點硬繞第 3 洞，天賦留給高 CP 核心群（水晶化免疫／心心向榮／寶石愛好者）。",
         "searchId": "H4sIAAAAAAACCm2N3Q6CMAyF36XXxDARN3kVQ8iEamomI1BQQvbudniD0famP-d8Z4GBLY8DFAv4jsm3UICdLDl7cQghgSs5xn4V8Nxhtdk3Y20Zb76fvzh3fKKDIJWsMaI8fygxpG1gQ5cHNXLGV-eoJt5FQ6VSZbQxey3SyboRI_9BAldHof71ZOlJ5drk6eHHlIVQSr8BqbaOrvUAAAA",
     },
     {
@@ -551,10 +553,10 @@ SQUIRE_GEAR = [
         "name": "時序權杖（Chronal Sceptre）",
         "icon": "./icons/gear_chronal_sceptre.webp",
         "slot": "玩家武器組 II 副手",
-        "priceHint": "後期畢業（現有 Skull Crack 5 詞超頂，短期免換！）",
+        "priceHint": "約 1–3D 起（內建 Lv 19 瞬息光環＋高存在範圍）",
         "filters": ["5 選 3（友傷≥60% / 友攻速≥14% / 友電冰點≥15 / 存在範圍≥30%）", "Available"],
-        "higherBetter": "存在範圍內友方攻擊速度 ＞ 友方電／火／冰點傷 ＞ 精魂上限（+100 以上） ＞ 存在範圍 ＞ 力量 ＞ 多孔插魔偶。",
-        "note": "⚠️ 嚴禁買「雜響權杖」（召骷髏搶聖焰連結）；你目前 Skull Crack 已有 5 條有效詞，把預算先集中給主手與防禦！",
+        "higherBetter": "存在範圍（+70% 超省珠寶壓力！） ＞ 友方攻擊速度 ＞ 友方電／火／冰點傷 ＞ 精魂上限（+140 以上） ＞ 多孔插魔偶。",
+        "note": "⚠️ 嚴禁買「雜響權杖」（召骷髏搶聖焰連結）；時序權杖自帶「瞬息」可順便掛活力 II＋清晰，光環最省精魂！",
         "searchId": "H4sIAAAAAAACCpXQQQ7CIBAF0KuYWTemUCjg1iO4NMZgxUiChbTTRtP07k41rtouDDv475OZAVq02LWwGyAm9LGGHdje-mAvwcGYAb6So7v9vYm1DZtD5RI2DrIPJHccfpEqdjXSQ29D56bCh6e2gjpuPqBrvmF_pah7puArj9up5MyU0VwqrcVMl_k4ZsvIGG0kK9QcMbGGuJZCSWbyBSTXkBb0lRK8_MOwnGkaiKv5PmiiE503KgEzjXoBAAA",
     },
     {
@@ -1237,7 +1239,7 @@ HTML = f"""<!DOCTYPE html>
       </div>
     </div>
     <div class="recipe-strip">
-      <span class="muted" style="font-weight:800;color:#e5bd6c;">塗油配方（遠距關係・存在範圍+30%）：</span>
+      <span class="muted" style="font-weight:800;color:#e5bd6c;">塗油配方（遠距關係・存在範圍+30%，天賦已點勿重複塗！）：</span>
       <span class="recipe-unit"><img src="./icons/emotion_guilt.webp" alt="">稀釋的液態罪惡</span>
       <span class="recipe-op">＋</span>
       <span class="recipe-unit"><img src="./icons/emotion_envy.webp" alt="">液態忌妒</span>
@@ -1246,6 +1248,13 @@ HTML = f"""<!DOCTYPE html>
       <span class="recipe-op">→</span>
       <span class="recipe-unit hl"><img src="./icons/delirium_decanter.webp" alt="">放入醒酒器塗油</span>
     </div>
+    <table style="margin-top:10px;">
+      <tr><th>核心天賦（塗油）</th><th>3 顆情緒配方（1.0 實測精確）</th><th>效果與推薦階段</th></tr>
+      <tr><td><strong>遠距關係</strong></td><td><code>稀釋的液態罪惡</code> ＋ <code>液態忌妒</code> ＋ <code>液態偏執</code></td><td>+30% 存在範圍（~13 Ex，<strong>僅限天賦樹還沒點時用</strong>）</td></tr>
+      <tr><td><strong>重度飲用者</strong></td><td><code>液態忌妒</code> × 3</td><td>血瓶回復 +30%＋護衛（~24 Ex，極便宜保命 CP 值）</td></tr>
+      <tr><td><strong>群體癲狂</strong></td><td><code>液態厭惡</code> × 2 ＋ <code>液態忌妒</code> × 1</td><td>+6% 友方與自身攻速（~40 Ex，<strong>中期增傷首選</strong>）</td></tr>
+      <tr><td><strong>巨大追隨者</strong></td><td><code>液態忌妒</code> ＋ <code>稀釋的液態罪惡</code> ＋ <code>濃縮液態孤立</code></td><td>+20% 更多召喚物傷害與生命（~229 Ex，<strong>後期畢業解放寶石洞</strong>）</td></tr>
+    </table>
     <div class="guide-note">提醒：黑鏡觸發後只要「霧還在（倒數還沒歸零）」內把王打死就算 1 隻；右鍵點情緒是強化珠寶，塗項鍊一定要放醒酒器。</div>
   </div>
 
@@ -1377,9 +1386,9 @@ HTML = f"""<!DOCTYPE html>
   <div class="card gold">
     <h2>🎯 平常刷圖帶哪 3 顆碑牌？＋ 洗碑牌黃金順序（點出「卓越之境」後必看）</h2>
     <ul class="clean">
-      <li><strong>日常推圖／農山地標配（3 格塞滿）</strong>：<strong>2× 輻照碑牌 ＋ 1× 總督碑牌</strong>（沒頭目的格子就塞 <strong>3× 輻照</strong>）；想順便賺單一機制再換 1 格成便宜自用版（裂痕／深淵／祭祀）。</li>
+      <li><strong>高價／自用先分倉最省事</strong>：高價深淵／裂痕／探險／祭祀另放一頁；平常趕路推圖只需搜 <code>輻照|總督</code> 直接抓 <strong>2× 輻照 ＋ 1× 總督</strong>（沒頭目就 <strong>3× 輻照</strong>），進<strong>核平區／淨化區／強王肥圖</strong>再改搜效用數量詞挑最強自用！</li>
       <li><strong>洗碑牌黃金步驟（惡魔貓 12/30 口訣）</strong>：先 <strong>蛻變 → 增幅</strong>，貼下方正則看有沒有亮 → <strong>沒亮直接用點金石洗</strong>（吃滿卓越之境稀有＋1詞）；<strong>有亮高價詞再上富豪、崇高</strong>拚滿詞賣大錢！</li>
-      <li><strong>原則一句話</strong>：<strong>亮「天價詞」的鎖起來賣 C/D，沒亮但有「效用／數量／稀有度」的輻照＆總督自己拿去燒圖！</strong></li>
+      <li><strong>沒掉輻照／總督碑牌？</strong>先確認輿圖樹下半部已點出：左下 <code>億萬年的汙染</code>（掉輻照碑牌）、右下 <code>億萬年的宰制</code>（強王必掉總督碑牌）。</li>
     </ul>
     <div id="regexDailySelf" style="margin-top:10px;"></div>
   </div>
@@ -1465,8 +1474,8 @@ HTML = f"""<!DOCTYPE html>
     <h2><img class="poe-ic md" src="./icons/biome_mountain.webp" alt="">1.0.1 剛進異界：0 門檻「山地產碑牌」最快脫貧 4 步驟</h2>
     <div class="muted" style="margin-bottom:8px;">剛進異界小怪本來就難直接掉 <img class="poe-ic" src="./icons/orb_divine.webp" alt="">神聖石，前期最穩的是「農高價白板碑牌賣給大佬換 <img class="poe-ic" src="./icons/orb_chaos.webp" alt="">混沌石」！</div>
     <ol class="clean">
-      <li><strong><img class="poe-ic" src="./icons/waystone.webp" alt="">門票點金 GO</strong>：白換界石點 <img class="poe-ic" src="./icons/orb_alchemy.webp" alt="">點金變 4 詞（2 洞碑牌），打得順補 2 <img class="poe-ic" src="./icons/orb_exalted.webp" alt="">崇高到 6 詞（插滿 3 洞）；打不過先藍圖保活。</li>
-      <li><strong>塞滿 2～3 顆 <img class="poe-ic" src="./icons/tablet_irradiated.webp" alt="">「輻照（照耀）先行者碑牌」</strong>：隱藏神機制——強制塞進 <strong>2～3 個額外機制</strong>（深淵、祭祀、探險、裂痕），打完極高機率噴出高價碑牌！</li>
+      <li><strong><img class="poe-ic" src="./icons/waystone.webp" alt="">門票點金 GO（＆ T16 來源）</strong>：白換界石點 <img class="poe-ic" src="./icons/orb_alchemy.webp" alt="">點金變 4 詞（2 洞碑牌），打得順補 2 <img class="poe-ic" src="./icons/orb_exalted.webp" alt="">崇高到 6 詞（插滿 3 洞）；⚠️ <strong>自然掉落最高只到 T15（Lv 79）</strong>，想要 <strong>T16</strong> 必拿 6 詞稀有 T15 用瓦爾寶珠腐化升階！</li>
+      <li><strong>塞滿 2～3 顆 <img class="poe-ic" src="./icons/tablet_irradiated.webp" alt="">「輻照」＋<img class="poe-ic" src="./icons/tablet_boss.webp" alt="">「總督」碑牌</strong>：輻照會強制塞 <strong>2～3 個額外機制</strong>噴高價碑牌，總督強化強王掉換界石與數量（需先點輿圖左下 <code>億萬年的汙染</code> 與右下 <code>億萬年的宰制</code> 才會穩掉）。</li>
       <li><strong>專往大地圖 <img class="poe-ic" src="./icons/biome_mountain.webp" alt="">「高山／山地」走</strong>：點出輿圖第 17 點 <code>山地精通 → +60% 碑牌數量</code> 後一路踩山地，同時順便解完 5 隻 <img class="poe-ic" src="./icons/delirium_mirror.webp" alt="">迷霧王塗油任務。</li>
       <li><strong>打到的高價碑牌先賣 C 換裝</strong>：
         <ul class="clean" style="margin-top:4px;">
@@ -1527,13 +1536,26 @@ HTML = f"""<!DOCTYPE html>
   </div>
 
   <div class="card">
-    <h2>🧙 1.0 三大輿圖大師切換表（同一排不限只能點一個）</h2>
+    <h2>🧙 1.0 三大輿圖大師點數解鎖＆切換表（皆可蹭圖・同排不限點一個）</h2>
     <table>
-      <tr><th>大師</th><th>解鎖方式</th><th>什麼時候換他？</th></tr>
-      <tr><td><strong>多里亞尼</strong></td><td>擊敗腐化區域的王</td><td><strong>平常刷圖首選</strong>；怕死掉經驗可點「額外復活次數」。</td></tr>
-      <tr><td><strong>賈多</strong></td><td>各種「奇點」地圖各打一次</td><td><strong>打族裔奇點、右下卡爾葛出海（+10% 礦更好）、極致雙倍碑牌效用</strong>必換賈多！</td></tr>
-      <tr><td><strong>希爾妲</strong></td><td>地圖上的狩獵（鏡爪印記）</td><td>後期 <strong>Juicy 高難圖、團刷、譫妄尾王策略</strong>。</td></tr>
+      <tr><th>大師</th><th>4 點天賦精確解鎖方式</th><th>什麼時候換他？</th></tr>
+      <tr><td><strong>多里亞尼</strong></td><td>打猩紅 <strong><code>腐化聖域</code></strong>（需 ≥4 詞換界石）拿前 3 點 → 第 4 點擊敗 <strong><code>禁錮之怒</code></strong>（可蹭圖）。</td><td><strong>平常刷圖首選</strong>；怕死掉經驗可點「額外復活次數」。</td></tr>
+      <tr><td><strong>賈多</strong></td><td>4 張奇點圖各通關 1 次（各 +1 點，可蹭圖）：<strong><code>封印的寶庫</code></strong>、<strong><code>翠玉群島</code></strong>（漩渦）、<strong><code>神聖水源地</code></strong>（沙塵暴）、<strong><code>廢棄宅邸</code></strong>（蝙蝠）。</td><td><strong>打族裔奇點、右下卡爾葛出海（+10% 礦更好）、極致雙倍碑牌效用</strong>必換賈多！</td></tr>
+      <tr><td><strong>希爾妲</strong></td><td>地圖遭遇後刷標記的「<strong>野獸</strong>」狩獵圖（鏡爪印記）。</td><td>後期 <strong>Juicy 高難圖、團刷、譫妄尾王策略</strong>。</td></tr>
     </table>
+  </div>
+
+  <div class="card purple">
+    <h2>🏰 1.0 征服者陣營選擇＆最後堡壘速查（核平區跳板）</h2>
+    <ul class="clean">
+      <li><strong>解鎖順序</strong>：往大地圖發光的 <strong><code>最後堡壘</code></strong>（任務「受困村莊」）推圖 → 依序攻下 3 座軍閥城堡（<code>拉斯米爾</code>／<code>拉札林</code>／<code>莫魯科亞</code>）拿 3 枚印記 → 找 <strong><code>希維拉</code></strong> 選陣營並開啟堡壘建設。</li>
+      <li><strong>三大陣營取捨</strong>：
+        <br>• <strong>卡魯（核平區跳板首選）</strong>：城堡最貼近核平區，開「戰力影響」找最近路線直接跳！建設順序：<strong><code>翠玉採石場</code> → <code>翠玉雕刻坊</code> → <code>漁村</code> → <code>先祖神殿</code></strong>。
+        <br>• <strong>艾茲麥</strong>：玩家最多、城堡覆蓋廣、稀有度加成最穩。
+        <br>• <strong>馬拉克斯</strong>：產兵速度最快，適合衝高階大戰役。
+      </li>
+      <li><strong>⚠️ 換邊代價</strong>：雖可用 <code>背叛陣營</code> 切換，但會<strong>重置已蓋好的堡壘建築並進入冷卻</strong>，選陣營前先想好要跳核平還是農大戰役。</li>
+    </ul>
   </div>
 </section>
 
@@ -1548,27 +1570,27 @@ HTML = f"""<!DOCTYPE html>
   </div>
 
   <div class="card purple">
-    <h2>⚔️ 斷罪驍騎侍從｜關鍵體質與實戰切換提醒</h2>
+    <h2>⚔️ 斷罪驍騎侍從｜Lv 90 關鍵體質基準與實戰切換提醒</h2>
     <div class="stat-bar">
-      <div class="stat-cell"><div class="stat-k">等級 / 昇華</div><div class="stat-v">Lv 83 斷罪驍騎</div></div>
-      <div class="stat-cell"><div class="stat-k">生命 / 護盾</div><div class="stat-v">2,609 / 425</div></div>
-      <div class="stat-cell"><div class="stat-k">護甲 / EHP</div><div class="stat-v">4,561 / 7,336</div></div>
-      <div class="stat-cell"><div class="stat-k">火/冰/電/混抗</div><div class="stat-v" style="color:var(--emerald);">75/75/75/<span style="color:#f87171;">17%</span></div></div>
-      <div class="stat-cell"><div class="stat-k">溢抗（火/冰/電）</div><div class="stat-v" style="color:#fbbf24;">+39 / +43 / +42%</div></div>
+      <div class="stat-cell"><div class="stat-k">等級 / 昇華</div><div class="stat-v">Lv 90 斷罪驍騎（8 昇華）</div></div>
+      <div class="stat-cell"><div class="stat-k">生命 / 護盾</div><div class="stat-v">3,110 / 317</div></div>
+      <div class="stat-cell"><div class="stat-k">護甲 / 未插旗 EHP</div><div class="stat-v">6,545 / 10,452</div></div>
+      <div class="stat-cell"><div class="stat-k">真實火/冰/電/混抗</div><div class="stat-v" style="color:var(--emerald);">75/75/75/<span style="color:#fbbf24;">60%</span></div></div>
+      <div class="stat-cell"><div class="stat-k">未插旗溢抗（火/冰/電）</div><div class="stat-v" style="color:#fbbf24;">+5 / +3 / +15%</div></div>
     </div>
     <div class="reminder-box">
-      <strong>📌 Lv 83 現階段必做清單（零成本＋2D 13C 升級）：</strong>① <strong>洗掉天賦 <code>霸體</code></strong>（穿純甲胸沒閃避可轉，洗掉省 1 點且 EHP 反升 +1.87%，等以後買 <code>殞落之形</code> 再點回）；② <strong>修 -10 精魂超支</strong>（權杖 <code>冰雪之心</code> 把 <code>清晰 II</code> 降 <code>清晰 I</code>，或換帶 +30 精魂黃項鍊）；③ <strong><code>裂地斬</code> 必串 <code>地層動盪</code>（+2 條變 3 條）或 <code>岡姆的癲狂</code>（+3 條變 4 條）</strong>；④ 2D 13C 換下方 P0 四件套（<strong>高單下帝國之劍 → 高血混抗腰帶 → 冰混抗右戒 → 高血力黃項鍊</strong>），手套電抗符文改插 <code>高階堅實符文</code>！
+      <strong>📌 Lv 90 四昇華＋雙 6 連後核心推進清單：</strong>① <strong>確認武器組 I 精魂不超支</strong>（紅線雙綠獠牙只勾 <code>無畏突刺</code>，關閉光環並把 <code>鋼鐵暴雨</code> 限綁武器組 II）；② <strong>第 3＋4 昇華直點 <code>榮譽附體 → 宣誓者</code></strong>，後續天賦補 <code>水晶化免疫 → 心心向榮 → 寶石愛好者</code>（2 珠寶洞已對標惡魔貓 Lv 97，不必花 5+ 點硬開第 3 洞）；③ <strong>裝備優先換高血＋混抗＋冰抗右戒</strong>把混抗拉滿 75%，補齊 <code>鋼鐵暴雨</code> 20%Q＋<code>延長持續時間 II</code> 與護符 20%Q；遠程大目標直存 <code>殞落之形</code> 與 <code>均衡之符</code>！
     </div>
   </div>
 
   <div class="card gold">
-    <h2>🛒 推薦升級裝備・一鍵直達拍賣（Lv 83 最新詞綴＋挑高優先指標）</h2>
-    <div class="muted" style="margin-bottom:10px;">全部連結皆為 <strong>含即刻買＋線上交易（Available）</strong>，已依最新 PoB2 實算（三抗溢抗 39–43% 免鎖元素抗、帝國之劍鎖攻速 ≤1.55 防灌水）精準設好詞綴；點開直接照綠框「哪條越高越好」挑貨！</div>
+    <h2>🛒 推薦升級裝備・一鍵直達拍賣（1.0 最新詞綴＋挑高優先指標）</h2>
+    <div class="muted" style="margin-bottom:10px;">全部連結皆為 <strong>含即刻買＋線上交易（Available）</strong>，帝國之劍鎖攻速 ≤1.55 防灌水、防具依滿三抗情境精準設好詞綴；點開直接照綠框「哪條越高越好」挑貨！</div>
     <div class="step-controls">
       <button class="btn-sm active" data-gf="all" onclick="setGearFilter('all', this)">全部（13件）</button>
-      <button class="btn-sm" data-gf="p0" onclick="setGearFilter('p0', this)">🔥 Lv 83 優先買（6件）</button>
+      <button class="btn-sm" data-gf="p0" onclick="setGearFilter('p0', this)">🔥 中期核心（6件）</button>
       <button class="btn-sm" data-gf="p1" onclick="setGearFilter('p1', this)">⚔️ 補強＆輔助（3件）</button>
-      <button class="btn-sm" data-gf="p2" onclick="setGearFilter('p2', this)">👑 26–55D 畢業（4件）</button>
+      <button class="btn-sm" data-gf="p2" onclick="setGearFilter('p2', this)">👑 畢業大件（4件）</button>
     </div>
     <div class="gear-grid" id="gearGrid"></div>
   </div>
@@ -1638,9 +1660,9 @@ HTML = f"""<!DOCTYPE html>
           <br>• <img class="poe-ic" src="./icons/skill_frostwall.webp" alt=""><code>冰牆</code>：<code>堡壘 II</code>＋<code>秘能爆發</code>＋<code>冰河</code>＋<code>冰冷專精</code>｜<code>寒霜爆</code>：<code>強力曝曬</code>＋<code>增幅光環 II</code>＋<code>疾速施法 II</code>＋<code>長引線 II</code>
           <br>• 位移技：<code>風切突刺</code>（<code>疾速攻擊 II＋冷卻時間恢復 II＋增幅光環 II＋效率 II</code>）
         </li>
-        <li><strong>光環與連結（武器組 II 滿吃 200 精魂）</strong>：<img class="poe-ic" src="./icons/skill_holyflame.webp" alt=""><code>連結：聖焰</code>（<code>火焰專精＋效率 II＋疾速施法 II＋延長持續時間 II</code>）；權杖 <code>冰雪之心</code>（<code>活力 II＋清晰 I</code> 剛好 200/200，換 +30 精魂項鍊再開 <code>清晰 II</code>）；<img class="poe-ic" src="./icons/skill_blasphemy.webp" alt=""><code>瀆神＋元素要害＋儀式詛咒＋增幅光環 II</code>。</li>
-        <li><strong>侍從寶石（免費 6 連）</strong>：<img class="poe-ic" src="./icons/skill_shattering_palm.webp" alt=""><code>粉碎之掌</code>＋<code>巨大召喚物</code>＋<code>近身戰 II</code>＋<code>元素武裝 II</code>（⚠️ <code>召喚侍從</code> 屬昇華技，無法直接敲寶石匠稜鏡）。</li>
-        <li><strong>Lv 83+ 天賦進階</strong>：先洗掉 <code>霸體</code>（省 1 點且 EHP +1.87%，等換 <code>殞落之形</code> 再點回）；升級優先 <strong>4 點開第 3 珠寶洞 → 4 點 <code>重度飲用者</code>（+12.3% EHP）→ 6 點 <code>緩和防禦</code>（+15% 護甲套元素傷）</strong>。</li>
+        <li><strong>光環與戰旗（武器組 II 精魂配置）</strong>：<img class="poe-ic" src="./icons/skill_holyflame.webp" alt=""><code>連結：聖焰</code>（<code>火焰專精＋效率 II＋疾速施法 II＋延長持續時間 II</code>）；時序權杖 <code>瞬息</code>（掛 <code>活力 II＋清晰</code> 最省精魂）；<img class="poe-ic" src="./icons/skill_blasphemy.webp" alt=""><code>瀆神＋元素要害＋儀式詛咒＋增幅光環 II</code>；<strong><code>卡爾葛之律</code>（6 連）</strong>：<code>延長持續時間 II</code>＋<code>冷卻時間恢復 II</code>＋<code>增幅光環 II</code>＋<code>感電</code>＋<strong><code>放大增幅</code></strong>（⚠️ 勿串 <code>超載增幅</code> 會反感電自己！）。</li>
+        <li><strong>侍從寶石（免費 6 連）</strong>：<img class="poe-ic" src="./icons/skill_shattering_palm.webp" alt=""><code>粉碎之掌</code>＋<code>巨大召喚物</code>＋<code>近身戰 II</code>＋<code>元素武裝 II</code>＋<strong><code>豢養狂熱 II</code></strong>（⚠️ <code>召喚侍從</code> 屬昇華技，無法直接敲寶石匠稜鏡；武器組 I 嚴禁勾選常駐光環以免切手精魂紅字）。</li>
+        <li><strong>Lv 90+ 昇華與天賦進階</strong>：4 昇華完畢點出 <strong><code>榮譽附體 → 宣誓者</code></strong>；後續天賦點依序走 <strong><code>水晶化免疫</code> → <code>心心向榮</code> → <code>寶石愛好者</code></strong>（2 珠寶洞已對標惡魔貓 Lv 97，不需多花 5+ 點硬繞第 3 洞；等換 <code>殞落之形</code> 再把 <code>霸體</code> 點回）。</li>
       </ul>
     </div>
   </div>
