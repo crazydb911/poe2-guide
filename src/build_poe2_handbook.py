@@ -1544,7 +1544,7 @@ HTML = f"""<!DOCTYPE html>
         <td>打猩紅 <strong><code>腐化聖域</code></strong>（需 ≥4 詞換界石）拿前 3 點 → 第 4 點擊敗 <strong><code>禁錮之怒</code></strong>（可蹭圖）。</td>
         <td>
           <strong>1 層</strong>：每條詞 +2% 怪物效用／稀有怪詞／稀有度（怕死可切額外復活）。<br>
-          <strong>2 層</strong>：首推<strong>「全圖自動輻照（+1 怪等）」</strong>省 1 格輻照碑牌；核平區刷極限肥圖可加點／改切<strong>「換界石前／後綴效用 +25%」</strong>。<br>
+          <strong>2 層</strong>：首推<strong>「地圖區域被照耀（即輻照 +1 怪等）」</strong>省 1 格輻照碑牌；拿到 3～4 點後同排可再加點<strong>「換界石前／後綴效用 +25%」</strong>（兩顆同時吃）。<br>
           <strong>3 層</strong>：15% 區域淨化或腐化（趕路可換 10% 開鄰近圖）。<br>
           <strong>4 層</strong>：強大頭目 5% 顯露城塞＋巔峰王 25% 多掉傳奇（或 20% 守衛地貌轉換器）。
         </td>
@@ -1570,7 +1570,7 @@ HTML = f"""<!DOCTYPE html>
         </td>
       </tr>
     </table>
-    <div class="muted" style="margin-top:8px;">💡 <strong>實戰混搭小訣竅</strong>：同排不限點 1 個！例如多里亞尼拿到 4 點後，平常刷圖可「<strong>1 層效用 ＋ 2 層自動輻照 ＋ 2 層換界石前／後綴 +25% ＋ 3 層淨化／腐化</strong>」，效益比硬點 4 層還穩。</div>
+    <div class="muted" style="margin-top:8px;">💡 <strong>實戰混搭小訣竅</strong>：同排不限點 1 個！例如多里亞尼拿到 4 點後，平常刷圖可「<strong>1 層效用 ＋ 2 層被照耀（+1 怪等） ＋ 2 層換界石前／後綴 +25% ＋ 3 層淨化／腐化</strong>」，效益比硬點 4 層還穩。</div>
   </div>
 
   <div class="card purple">
