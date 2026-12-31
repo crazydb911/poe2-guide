@@ -1536,13 +1536,41 @@ HTML = f"""<!DOCTYPE html>
   </div>
 
   <div class="card">
-    <h2>🧙 1.0 三大輿圖大師點數解鎖＆切換表（皆可蹭圖・同排不限點一個）</h2>
+    <h2>🧙 1.0 三大輿圖大師點數解鎖＆4 層推薦點法（皆可蹭圖・同排不限點 1 個・隨時免費切換）</h2>
     <table>
-      <tr><th>大師</th><th>4 點天賦精確解鎖方式</th><th>什麼時候換他？</th></tr>
-      <tr><td><strong>多里亞尼</strong></td><td>打猩紅 <strong><code>腐化聖域</code></strong>（需 ≥4 詞換界石）拿前 3 點 → 第 4 點擊敗 <strong><code>禁錮之怒</code></strong>（可蹭圖）。</td><td><strong>平常刷圖首選</strong>；怕死掉經驗可點「額外復活次數」。</td></tr>
-      <tr><td><strong>賈多</strong></td><td>4 張奇點圖各通關 1 次（各 +1 點，可蹭圖）：<strong><code>封印的寶庫</code></strong>、<strong><code>翠玉群島</code></strong>（漩渦）、<strong><code>神聖水源地</code></strong>（沙塵暴）、<strong><code>廢棄宅邸</code></strong>（蝙蝠）。</td><td><strong>打族裔奇點、右下卡爾葛出海（+10% 礦更好）、極致雙倍碑牌效用</strong>必換賈多！</td></tr>
-      <tr><td><strong>希爾妲</strong></td><td>地圖遭遇後刷標記的「<strong>野獸</strong>」狩獵圖（鏡爪印記）。</td><td>後期 <strong>Juicy 高難圖、團刷、譫妄尾王策略</strong>。</td></tr>
+      <tr><th>大師＆適用時機</th><th>4 點天賦解鎖方式</th><th>推薦點法（按 1～4 層）</th></tr>
+      <tr>
+        <td><strong>多里亞尼</strong><br><span class="muted">平常刷圖首選</span></td>
+        <td>打猩紅 <strong><code>腐化聖域</code></strong>（需 ≥4 詞換界石）拿前 3 點 → 第 4 點擊敗 <strong><code>禁錮之怒</code></strong>（可蹭圖）。</td>
+        <td>
+          <strong>1 層</strong>：每條詞 +2% 怪物效用／稀有怪詞／稀有度（怕死可切額外復活）。<br>
+          <strong>2 層</strong>：首推<strong>「全圖自動輻照（+1 怪等）」</strong>省 1 格輻照碑牌；核平區刷極限肥圖可加點／改切<strong>「換界石前／後綴效用 +25%」</strong>。<br>
+          <strong>3 層</strong>：15% 區域淨化或腐化（趕路可換 10% 開鄰近圖）。<br>
+          <strong>4 層</strong>：強大頭目 5% 顯露城塞＋巔峰王 25% 多掉傳奇（或 20% 守衛地貌轉換器）。
+        </td>
+      </tr>
+      <tr>
+        <td><strong>賈多</strong><br><span class="muted">刷碑牌效用／奇點／血裔輔助／卓越裝</span></td>
+        <td>4 張奇點圖各通關 1 次（各 +1 點，可蹭圖）：<strong><code>封印的寶庫</code></strong>、<strong><code>翠玉群島</code></strong>（漩渦）、<strong><code>神聖水源地</code></strong>（沙塵暴）、<strong><code>廢棄宅邸</code></strong>（蝙蝠）。</td>
+        <td>
+          <strong>1 層</strong>：稀有箱／傳奇保險箱 +100%（或強大頭目多掉 1 傳奇）。<br>
+          <strong>2 層</strong>：完成圖 5% 顯露鄰近奇點圖（找奇點必點）或保險箱／傳奇怪掉神祕鑰匙。<br>
+          <strong>3 層</strong>：<strong>隨機 +0%–40% 碑牌詞綴效用</strong>（極致碑牌必點）或額外內容 +20%。<br>
+          <strong>4 層</strong>：<strong>+50% 卓越裝備掉落</strong> 或 <strong>+35% 血裔輔助掉落</strong>（打巔峰王慎點，王減傷 35%）。
+        </td>
+      </tr>
+      <tr>
+        <td><strong>希爾妲</strong><br><span class="muted">後期 Juicy 肥圖／堆稀有怪與刷王／多碑牌</span></td>
+        <td>於起點西南營地解鎖後，刷地圖標記的「<strong>大野獸</strong>」狩獵圖（隨換界石階級解 1～4 點）。</td>
+        <td>
+          <strong>1 層</strong>：<strong>+15% 稀有怪＋25% 額外怪詞</strong>（缺高階票改點 25% 升格強大頭目；炸探險可點符文怪）。<br>
+          <strong>2 層</strong>：每殺 100 強度怪，頭目效用 +2%。<br>
+          <strong>3 層</strong>：<strong>每種不同碑牌類型 +8% 碑牌效用</strong>（3 種碑牌直接 +24%！）或帶詞傳奇怪效用 +40%。<br>
+          <strong>4 層</strong>：<strong>25% 把 1 隻稀有怪換成隨機地圖王（5% 換 3 隻）</strong>（或 45% 讓總督影響力雙倍）。
+        </td>
+      </tr>
     </table>
+    <div class="muted" style="margin-top:8px;">💡 <strong>實戰混搭小訣竅</strong>：同排不限點 1 個！例如多里亞尼拿到 4 點後，平常刷圖可「<strong>1 層效用 ＋ 2 層自動輻照 ＋ 2 層換界石前／後綴 +25% ＋ 3 層淨化／腐化</strong>」，效益比硬點 4 層還穩。</div>
   </div>
 
   <div class="card purple">
